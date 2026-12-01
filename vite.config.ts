@@ -16,7 +16,7 @@ const config = defineConfig({
         useTabs: false,
         tabWidth: 4,
         printWidth: 120,
-        ignorePatterns: ["**/routeTree.gen.ts"],
+        ignorePatterns: ["**/routeTree.gen.ts", "worker-configuration.d.ts"],
     },
     lint: {
         jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
