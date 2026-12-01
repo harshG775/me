@@ -1,0 +1,55 @@
+import { env } from "cloudflare:workers";
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { APIError } from "better-auth/api";
+import { emailOTP } from "better-auth/plugins";
+import { tanstackStartCookies } from "better-auth/tanstack-start";
+
+import { db } from "#/lib/db";
+import * as schema from "#/lib/db/schema";
+
+/** Single-admin site: only ADMIN_EMAIL may sign in. Unset means nobody can. */
+function isAdminEmail(email: string) {
+    const adminEmail = env.ADMIN_EMAIL?.trim().toLowerCase();
+    return Boolean(adminEmail) && email.trim().toLowerCase() === adminEmail;
+}
+
+export const auth = betterAuth({
+    baseURL: env.BETTER_AUTH_URL,
+    secret: env.BETTER_AUTH_SECRET,
+    database: drizzleAdapter(db, { provider: "sqlite", schema }),
+    advanced: {
+        ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
+    },
+    databaseHooks: {
+        user: {
+            create: {
+                before: async (user) => {
+                    if (!isAdminEmail(user.email)) {
+                        throw new APIError("FORBIDDEN", { message: "Sign-up is disabled" });
+                    }
+                },
+            },
+        },
+    },
+    plugins: [
+        emailOTP({
+            otpLength: 6,
+            expiresIn: 300,
+            async sendVerificationOTP({ email, otp }) {
+                // Respond identically for everyone so the form never reveals the admin address.
+                if (!isAdminEmail(email)) return;
+
+                await env.EMAIL.send({
+                    to: email,
+                    from: env.EMAIL_FROM,
+                    subject: `Your sign-in code: ${otp}`,
+                    text: `Your sign-in code is ${otp}. It expires in 5 minutes.`,
+                    html: `<p>Your sign-in code is <strong>${otp}</strong>.</p><p>It expires in 5 minutes.</p>`,
+                });
+            },
+        }),
+        // Must stay the last plugin.
+        tanstackStartCookies(),
+    ],
+});
