@@ -19,7 +19,7 @@ const updatedAt = () =>
 export const POST_STATUSES = ["draft", "published"] as const;
 export type PostStatus = (typeof POST_STATUSES)[number];
 
-export const PROJECT_CATEGORIES = ["Professional", "Personal"] as const;
+export const PROJECT_CATEGORIES = ["Professional", "Personal", "Open source"] as const;
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 
 export const post = sqliteTable(
