@@ -1,21 +1,37 @@
-import { cloudflare } from "@cloudflare/vite-plugin";
+import { defineConfig, lazyPlugins } from "vite-plus";
+import { devtools } from "@tanstack/devtools-vite";
+
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+
+import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
-import { devtools } from "@tanstack/devtools-vite";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { cloudflare } from "@cloudflare/vite-plugin";
 
 const config = defineConfig({
+    staged: {
+        "*": "vp check --fix",
+    },
+    fmt: {
+        useTabs: false,
+        tabWidth: 4,
+        printWidth: 120,
+        ignorePatterns: ["**/routeTree.gen.ts"],
+    },
+    lint: {
+        jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+        rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+        options: { typeAware: true, typeCheck: true },
+    },
     resolve: { tsconfigPaths: true },
-    plugins: [
+    plugins: lazyPlugins(() => [
         devtools(),
         cloudflare({ viteEnvironment: { name: "ssr" } }),
         tailwindcss(),
         tanstackStart(),
         viteReact(),
         babel({ presets: [reactCompilerPreset()] }),
-    ],
+    ]),
 });
 
 export default config;

@@ -1,4 +1,5 @@
 {
+    "bundler": "vite",
     "projectName": "me",
     "mode": "file-router",
     "typescript": true,
@@ -6,12 +7,12 @@
     "includeExamples": false,
     "tailwind": true,
     "projectPreset": "default",
+    "routerOnly": false,
     "addOnOptions": {},
-    "git": false,
+    "git": true,
     "install": true,
     "intent": true,
-    "routerOnly": false,
     "version": 1,
     "framework": "react",
-    "chosenAddOns": ["cloudflare", "compiler", "t3env", "form", "tanstack-query"]
+    "chosenAddOns": ["cloudflare", "t3env", "table", "tanstack-query", "compiler", "form"]
 }

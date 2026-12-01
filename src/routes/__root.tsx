@@ -1,15 +1,12 @@
-import { TanStackDevtools } from "@tanstack/react-devtools";
-import type { QueryClient } from "@tanstack/react-query";
-import { createRootRouteWithContext, HeadContent, Scripts } from "@tanstack/react-router";
+import { HeadContent, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { getThemeInitScript, ThemeProvider } from "#/components/providers/theme-provider";
-import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
-import appCss from "../styles/global.css?url";
-import { Footer } from "./-components/footer";
-import { Header } from "./-components/header";
-import { TooltipProvider } from "#/components/ui/tooltip";
+import { TanStackDevtools } from "@tanstack/react-devtools";
 
-const defaultMode = "light";
+import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
+
+import appCss from "../styles.css?url";
+
+import type { QueryClient } from "@tanstack/react-query";
 
 interface MyRouterContext {
     queryClient: QueryClient;
@@ -35,27 +32,18 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
                 href: appCss,
             },
         ],
-        scripts: [
-            {
-                children: getThemeInitScript(defaultMode),
-            },
-        ],
     }),
     shellComponent: RootDocument,
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en">
             <head>
                 <HeadContent />
             </head>
             <body>
-                <ThemeProvider defaultMode={defaultMode}>
-                    <Header />
-                    <TooltipProvider>{children}</TooltipProvider>
-                    <Footer />
-                </ThemeProvider>
+                {children}
                 <TanStackDevtools
                     config={{
                         position: "bottom-right",
