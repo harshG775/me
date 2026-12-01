@@ -1,10 +1,13 @@
 import { ExternalLink } from "#/components/external-link";
-import { GithubIcon } from "#/components/icons/github-icon";
-import { LinkedinIcon } from "#/components/icons/linkedin-icon";
 import { MailIcon } from "#/components/icons/mail-icon";
 import { ResumeIcon } from "#/components/icons/resume-icon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "#/components/ui/tooltip";
-import type { Hero as HeroContent } from "#/lib/portfolio/schemas";
+import type { Hero as HeroContent } from "#/lib/portfolio/types";
+
+import { socialMeta } from "../social";
+
+const iconButtonClass =
+    "flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground hover:bg-primary/10 hover:text-foreground text-lg";
 
 export function Hero({ hero }: { hero: HeroContent }) {
     return (
@@ -14,8 +17,8 @@ export function Hero({ hero }: { hero: HeroContent }) {
         >
             <div className="mt-5 rounded-full">
                 <img
-                    src={hero.profileImage.src}
-                    alt={hero.profileImage.alt}
+                    src={hero.avatarUrl}
+                    alt={hero.avatarAlt}
                     className="h-24 w-24 rounded-full bg-muted object-cover"
                 />
             </div>
@@ -37,35 +40,28 @@ export function Hero({ hero }: { hero: HeroContent }) {
             <p className="mt-3 text-xs font-normal tracking-widest text-muted-foreground uppercase">{hero.subtext}</p>
 
             <div className="mt-8 flex items-center justify-center gap-3">
+                {hero.socialLinks.map(({ platform, url }) => {
+                    const { label, Icon } = socialMeta[platform];
+                    return (
+                        <Tooltip key={platform}>
+                            <TooltipTrigger
+                                render={
+                                    <ExternalLink href={url}>
+                                        <span className={iconButtonClass}>
+                                            <Icon />
+                                        </span>
+                                    </ExternalLink>
+                                }
+                            />
+                            <TooltipContent>{label}</TooltipContent>
+                        </Tooltip>
+                    );
+                })}
                 <Tooltip>
                     <TooltipTrigger
                         render={
-                            <ExternalLink href={hero.links.github}>
-                                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground hover:bg-primary/10 hover:text-foreground text-lg">
-                                    <GithubIcon />
-                                </span>
-                            </ExternalLink>
-                        }
-                    />
-                    <TooltipContent>GitHub</TooltipContent>
-                </Tooltip>
-                <Tooltip>
-                    <TooltipTrigger
-                        render={
-                            <ExternalLink href={hero.links.linkedin}>
-                                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground hover:bg-primary/10 hover:text-foreground text-lg">
-                                    <LinkedinIcon />
-                                </span>
-                            </ExternalLink>
-                        }
-                    />
-                    <TooltipContent>LinkedIn</TooltipContent>
-                </Tooltip>
-                <Tooltip>
-                    <TooltipTrigger
-                        render={
-                            <a href={`mailto:${hero.links.email}`}>
-                                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground hover:bg-primary/10 hover:text-foreground text-lg">
+                            <a href={`mailto:${hero.email}`}>
+                                <span className={iconButtonClass}>
                                     <MailIcon />
                                 </span>
                             </a>
@@ -76,8 +72,8 @@ export function Hero({ hero }: { hero: HeroContent }) {
                 <Tooltip>
                     <TooltipTrigger
                         render={
-                            <a href={hero.links.resume} download>
-                                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground hover:bg-primary/10 hover:text-foreground text-lg">
+                            <a href={hero.resumeUrl} download>
+                                <span className={iconButtonClass}>
                                     <ResumeIcon />
                                 </span>
                             </a>

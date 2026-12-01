@@ -9,19 +9,7 @@ import { Work } from "./-components/sections/work";
 
 const siteRoute = getRouteApi("/_site");
 
-export const Route = createFileRoute("/_site/")({
-    head: () => ({
-        meta: [
-            { title: "Harsh Gaur" },
-            {
-                name: "description",
-                content:
-                    "2+ years shipping production platforms: 30+ live tenants, AI-powered support tools, and browser-native products.",
-            },
-        ],
-    }),
-    component: HomePage,
-});
+export const Route = createFileRoute("/_site/")({ component: HomePage });
 
 function HomePage() {
     const { hero, work, experience, about, skills, contact } = siteRoute.useLoaderData();

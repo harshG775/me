@@ -1,4 +1,4 @@
-import type { SkillGroup as SkillGroupData } from "#/lib/portfolio/schemas";
+import type { SkillGroup as SkillGroupData } from "#/lib/portfolio/types";
 
 export function Skills({ skills }: { skills: SkillGroupData[] }) {
     return (
@@ -27,7 +27,7 @@ function SkillGroup({ group }: { group: SkillGroupData }) {
     return (
         <div className="py-6 lg:py-8">
             <dt className="text-xs font-medium tracking-widest text-slate-400 uppercase">{group.label}</dt>
-            <dd className="mt-2 text-xl font-bold lg:text-2xl">{group.items}</dd>
+            <dd className="mt-2 text-xl font-bold lg:text-2xl">{group.items.join(", ")}</dd>
             {group.usedIn && <p className="mt-2 text-xs text-slate-500">Used in {group.usedIn}</p>}
         </div>
     );

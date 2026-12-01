@@ -1,5 +1,5 @@
 import { ExternalLink } from "#/components/external-link";
-import type { WorkRow } from "#/lib/portfolio/schemas";
+import type { WorkRow } from "#/lib/portfolio/types";
 
 export function Work({ featured, more }: { featured?: WorkRow; more: WorkRow[] }) {
     if (!featured) return null;
@@ -27,7 +27,7 @@ export function Work({ featured, more }: { featured?: WorkRow; more: WorkRow[] }
                         <p className="mt-1.5 text-base font-semibold text-primary">{featured.result}</p>
                     </div>
                 </div>
-                <p className="mt-6 text-sm text-muted-foreground">{featured.stack}</p>
+                <p className="mt-6 text-sm text-muted-foreground">{featured.stack?.join(" · ")}</p>
             </article>
 
             <div className="mt-16 lg:mt-20">
@@ -62,7 +62,7 @@ function WorkRowContent({ item }: { item: WorkRow }) {
                 <p className="mt-1.5 text-sm text-muted-foreground">{item.description}</p>
                 {item.result && <p className="mt-2 text-sm font-semibold">{item.result}</p>}
                 {item.detail && <p className="mt-2 text-sm text-muted-foreground">{item.detail}</p>}
-                {item.stack && <p className="mt-2 text-xs text-muted-foreground">{item.stack}</p>}
+                {item.stack && <p className="mt-2 text-xs text-muted-foreground">{item.stack.join(" · ")}</p>}
             </div>
             {item.href && (
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors group-hover:border-primary/40 group-hover:bg-primary/10 group-hover:text-foreground">

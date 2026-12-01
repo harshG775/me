@@ -7,6 +7,16 @@ import { Header } from "./-components/header";
 
 export const Route = createFileRoute("/_site")({
     loader: () => getPortfolio(),
+    head: ({ loaderData }) => ({
+        meta: loaderData
+            ? [
+                  { title: loaderData.meta.title },
+                  ...(loaderData.meta.description
+                      ? [{ name: "description", content: loaderData.meta.description }]
+                      : []),
+              ]
+            : [],
+    }),
     component: SiteLayout,
 });
 

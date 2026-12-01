@@ -1,4 +1,4 @@
-import type { About as AboutContent } from "#/lib/portfolio/schemas";
+import type { About as AboutContent } from "#/lib/portfolio/types";
 
 export function About({ about }: { about: AboutContent }) {
     return (

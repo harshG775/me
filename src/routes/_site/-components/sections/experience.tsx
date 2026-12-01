@@ -1,5 +1,5 @@
 import { Timeline } from "#/components/ui/timeline";
-import type { ExperienceItem } from "#/lib/portfolio/schemas";
+import type { ExperienceItem } from "#/lib/portfolio/types";
 
 export function Experience({ experience }: { experience: ExperienceItem[] }) {
     return (

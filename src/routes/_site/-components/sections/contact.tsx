@@ -1,5 +1,7 @@
 import { ExternalLink } from "#/components/external-link";
-import type { Contact as ContactContent } from "#/lib/portfolio/schemas";
+import type { Contact as ContactContent } from "#/lib/portfolio/types";
+
+import { socialMeta } from "../social";
 
 export function Contact({ contact }: { contact: ContactContent }) {
     return (
@@ -13,20 +15,16 @@ export function Contact({ contact }: { contact: ContactContent }) {
                 {contact.email}
             </a>
             <div className="mt-5 max-w-md border-t border-mist-200 text-base">
-                <ExternalLink
-                    href={contact.linkedin}
-                    className="flex items-center justify-between border-b border-mist-200 py-4"
-                >
-                    <span>LinkedIn</span>
-                    <span>↗</span>
-                </ExternalLink>
-                <ExternalLink
-                    href={contact.github}
-                    className="flex items-center justify-between border-b border-mist-200 py-4"
-                >
-                    <span>GitHub</span>
-                    <span>↗</span>
-                </ExternalLink>
+                {contact.socialLinks.map(({ platform, url }) => (
+                    <ExternalLink
+                        key={platform}
+                        href={url}
+                        className="flex items-center justify-between border-b border-mist-200 py-4"
+                    >
+                        <span>{socialMeta[platform].label}</span>
+                        <span>↗</span>
+                    </ExternalLink>
+                ))}
                 <p className="py-4 text-mist-500">{contact.location}</p>
             </div>
         </section>

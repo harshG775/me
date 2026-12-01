@@ -1,7 +1,9 @@
 import { ExternalLink } from "#/components/external-link";
 import { type ThemeMode, useThemeMode } from "#/components/providers/theme-provider";
 import { Button } from "#/components/ui/button";
-import type { Footer as FooterContent } from "#/lib/portfolio/schemas";
+import type { Footer as FooterContent } from "#/lib/portfolio/types";
+
+import { socialMeta } from "./social";
 
 const themeOptions: { mode: ThemeMode; label: string }[] = [
     { mode: "light", label: "Light" },
@@ -25,13 +27,16 @@ export function Footer({ footer }: { footer: FooterContent }) {
                 </div>
                 <div className="my-6"></div>
                 <div className="mt-4 flex justify-center flex-wrap gap-x-4 gap-y-2 text-sm">
-                    <ExternalLink href={footer.links.github}>GitHub ↗</ExternalLink>
-                    <ExternalLink href={footer.links.linkedin}>LinkedIn ↗</ExternalLink>
-                    <a href={`mailto:${footer.links.email}`}>Email ↗</a>
-                    <a href={footer.links.resume} download>
+                    {footer.socialLinks.map(({ platform, url }) => (
+                        <ExternalLink key={platform} href={url}>
+                            {socialMeta[platform].label} ↗
+                        </ExternalLink>
+                    ))}
+                    <a href={`mailto:${footer.email}`}>Email ↗</a>
+                    <a href={footer.resumeUrl} download>
                         Resume ⤓
                     </a>
-                    <a href={footer.links.sitemap} className="ml-auto">
+                    <a href="/sitemap.xml" className="ml-auto">
                         Sitemap
                     </a>
                 </div>

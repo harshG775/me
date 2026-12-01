@@ -1,39 +1,70 @@
 import { asc, eq } from "drizzle-orm";
-import type { z } from "zod";
 
 import { db } from "#/lib/db";
-import { experience, project, siteContent, skill } from "#/lib/db/schema";
+import { PROFILE_ID, education, experience, navItem, profile, project, skill, socialLink } from "#/lib/db/schema";
 
-import {
-    aboutSchema,
-    contactSchema,
-    footerSchema,
-    headerSchema,
-    heroSchema,
-    type ExperienceItem,
-    type SkillGroup,
-    type WorkRow,
-} from "./schemas";
+import type { ExperienceItem, SkillGroup, WorkRow } from "./types";
 
 const monthYear = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
 const pad = (position: number) => String(position).padStart(2, "0");
 
-async function loadSiteContent() {
-    const byKey = new Map((await db.select().from(siteContent)).map((row) => [row.key, row.value]));
+async function loadProfile() {
+    const [row, socialLinks, nav, educationRows] = await Promise.all([
+        db.select().from(profile).where(eq(profile.id, PROFILE_ID)).get(),
+        db
+            .select({ platform: socialLink.platform, url: socialLink.url })
+            .from(socialLink)
+            .orderBy(asc(socialLink.sortOrder)),
+        db.select({ label: navItem.label, href: navItem.href }).from(navItem).orderBy(asc(navItem.sortOrder)),
+        db.select().from(education).orderBy(asc(education.sortOrder)),
+    ]);
 
-    function parse<T>(key: string, schema: z.ZodType<T>): T {
-        const value = byKey.get(key);
-        if (value === undefined) throw new Error(`Missing site content "${key}". Run \`pnpm db:seed\`.`);
-        return schema.parse(value);
-    }
+    if (!row) throw new Error("Profile is not set up. Run `pnpm db:seed`.");
 
     return {
-        hero: parse("hero", heroSchema),
-        about: parse("about", aboutSchema),
-        contact: parse("contact", contactSchema),
-        header: parse("header", headerSchema),
-        footer: parse("footer", footerSchema),
+        hero: {
+            name: row.name,
+            avatarUrl: row.avatarUrl,
+            avatarAlt: row.fullName,
+            tagline: {
+                prefix: row.taglinePrefix,
+                emphasis: row.taglineEmphasis,
+                suffix: row.taglineSuffix,
+                badge: row.taglineBadge,
+            },
+            subtext: row.subtext,
+            email: row.email,
+            resumeUrl: row.resumeUrl,
+            socialLinks,
+        },
+        about: {
+            paragraphs: row.aboutParagraphs,
+            education: educationRows.map((entry) => {
+                const end =
+                    entry.endYear === null ? "Present" : `${entry.isExpected ? "Expected " : ""}${entry.endYear}`;
+                return `${entry.degree}, ${entry.institution} (${entry.startYear} - ${end})`;
+            }),
+        },
+        contact: {
+            heading: row.contactHeading,
+            body: row.contactBody,
+            email: row.email,
+            location: row.location,
+            socialLinks,
+        },
+        header: { logoUrl: row.logoUrl, nav },
+        footer: {
+            name: row.fullName,
+            tagline: row.footerTagline,
+            email: row.email,
+            resumeUrl: row.resumeUrl,
+            socialLinks,
+        },
+        meta: {
+            title: row.metaTitle ?? row.fullName,
+            description: row.metaDescription ?? undefined,
+        },
     };
 }
 
@@ -70,7 +101,7 @@ async function loadWork() {
         description: row.description,
         detail: row.detail ?? undefined,
         result: row.result ?? undefined,
-        stack: row.stack ?? undefined,
+        stack: row.stack.length > 0 ? row.stack : undefined,
         href: row.href ?? undefined,
     }));
 
@@ -78,12 +109,12 @@ async function loadWork() {
 }
 
 export async function loadPortfolio() {
-    const [content, experienceItems, skills, work] = await Promise.all([
-        loadSiteContent(),
+    const [profileContent, experienceItems, skills, work] = await Promise.all([
+        loadProfile(),
         loadExperience(),
         loadSkills(),
         loadWork(),
     ]);
 
-    return { ...content, experience: experienceItems, skills, work };
+    return { ...profileContent, experience: experienceItems, skills, work };
 }
