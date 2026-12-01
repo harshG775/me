@@ -13,8 +13,7 @@ export const featuredWork: WorkRow = {
     index: "01",
     category: "Professional",
     title: "Prabhubhakti multi-tenant platforms",
-    description:
-        "Three SaaS products (astrologer, temple management, ebook) on a shared multi-tenant architecture.",
+    description: "Three SaaS products (astrologer, temple management, ebook) on a shared multi-tenant architecture.",
     detail: "Each new client needed their own branded site, domain, and payment flow, and building each from scratch was slow.",
     result: "30+ live tenants, 2,000+ end users, tenant onboarding time down 70%.",
     stack: "Next.js · TanStack Start · TypeScript · Tailwind · PhonePe",
