@@ -20,11 +20,11 @@ export const Route = createFileRoute("/_site")({
 });
 
 function SiteLayout() {
-    const { name, nav, footer } = Route.useLoaderData();
+    const { name, logoUrl, nav, footer } = Route.useLoaderData();
 
     return (
         <div className="flex min-h-svh flex-col">
-            <SiteHeader name={name} nav={nav} />
+            <SiteHeader name={name} logoUrl={logoUrl} nav={nav} />
             <div className="flex-1">
                 <Outlet />
             </div>

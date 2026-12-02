@@ -21,7 +21,7 @@ export function SiteLink({ href, activeClassName, children, ...props }: SiteLink
             <Link
                 to={(path || "/") as "/"}
                 hash={hash}
-                activeOptions={{ exact: true }}
+                activeOptions={{ exact: true, includeHash: Boolean(hash) }}
                 activeProps={activeClassName ? { className: activeClassName } : undefined}
                 {...props}
             >
