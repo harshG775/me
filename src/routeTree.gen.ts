@@ -16,6 +16,9 @@ import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as AdminAuthedIndexRouteImport } from './routes/admin/_authed/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as AdminAuthedProjectsIndexRouteImport } from './routes/admin/_authed/projects/index'
+import { Route as AdminAuthedProjectsProjectIdRouteImport } from './routes/admin/_authed/projects/$projectId'
+import { Route as AdminAuthedProjectsNewRouteImport } from './routes/admin/_authed/projects/new'
 
 const SiteRouteRoute = SiteRouteRouteImport.update({
   id: '/_site',
@@ -51,6 +54,23 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminAuthedProjectsIndexRoute =
+  AdminAuthedProjectsIndexRouteImport.update({
+    id: '/projects/',
+    path: '/projects/',
+    getParentRoute: () => AdminAuthedRouteRoute,
+  } as any)
+const AdminAuthedProjectsProjectIdRoute =
+  AdminAuthedProjectsProjectIdRouteImport.update({
+    id: '/projects/$projectId',
+    path: '/projects/$projectId',
+    getParentRoute: () => AdminAuthedRouteRoute,
+  } as any)
+const AdminAuthedProjectsNewRoute = AdminAuthedProjectsNewRouteImport.update({
+  id: '/projects/new',
+  path: '/projects/new',
+  getParentRoute: () => AdminAuthedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
@@ -59,6 +79,9 @@ export interface FileRoutesByFullPath {
   '/api/health': typeof ApiHealthRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin/': typeof AdminAuthedIndexRoute
+  '/admin/projects/$projectId': typeof AdminAuthedProjectsProjectIdRoute
+  '/admin/projects/new': typeof AdminAuthedProjectsNewRoute
+  '/admin/projects/': typeof AdminAuthedProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
@@ -66,6 +89,9 @@ export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin': typeof AdminAuthedIndexRoute
+  '/admin/projects/$projectId': typeof AdminAuthedProjectsProjectIdRoute
+  '/admin/projects/new': typeof AdminAuthedProjectsNewRoute
+  '/admin/projects': typeof AdminAuthedProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -76,13 +102,32 @@ export interface FileRoutesById {
   '/_site/': typeof SiteIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/admin/_authed/': typeof AdminAuthedIndexRoute
+  '/admin/_authed/projects/$projectId': typeof AdminAuthedProjectsProjectIdRoute
+  '/admin/_authed/projects/new': typeof AdminAuthedProjectsNewRoute
+  '/admin/_authed/projects/': typeof AdminAuthedProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/admin' | '/admin/login' | '/api/health' | '/api/auth/$' | '/admin/'
+    | '/'
+    | '/admin'
+    | '/admin/login'
+    | '/api/health'
+    | '/api/auth/$'
+    | '/admin/'
+    | '/admin/projects/$projectId'
+    | '/admin/projects/new'
+    | '/admin/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/admin/login' | '/api/health' | '/' | '/api/auth/$' | '/admin'
+  to:
+    | '/admin/login'
+    | '/api/health'
+    | '/'
+    | '/api/auth/$'
+    | '/admin'
+    | '/admin/projects/$projectId'
+    | '/admin/projects/new'
+    | '/admin/projects'
   id:
     | '__root__'
     | '/_site'
@@ -92,6 +137,9 @@ export interface FileRouteTypes {
     | '/_site/'
     | '/api/auth/$'
     | '/admin/_authed/'
+    | '/admin/_authed/projects/$projectId'
+    | '/admin/_authed/projects/new'
+    | '/admin/_authed/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -153,6 +201,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/_authed/projects/': {
+      id: '/admin/_authed/projects/'
+      path: '/projects'
+      fullPath: '/admin/projects/'
+      preLoaderRoute: typeof AdminAuthedProjectsIndexRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/projects/$projectId': {
+      id: '/admin/_authed/projects/$projectId'
+      path: '/projects/$projectId'
+      fullPath: '/admin/projects/$projectId'
+      preLoaderRoute: typeof AdminAuthedProjectsProjectIdRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/projects/new': {
+      id: '/admin/_authed/projects/new'
+      path: '/projects/new'
+      fullPath: '/admin/projects/new'
+      preLoaderRoute: typeof AdminAuthedProjectsNewRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
   }
 }
 
@@ -170,10 +239,16 @@ const SiteRouteRouteWithChildren = SiteRouteRoute._addFileChildren(
 
 interface AdminAuthedRouteRouteChildren {
   AdminAuthedIndexRoute: typeof AdminAuthedIndexRoute
+  AdminAuthedProjectsProjectIdRoute: typeof AdminAuthedProjectsProjectIdRoute
+  AdminAuthedProjectsNewRoute: typeof AdminAuthedProjectsNewRoute
+  AdminAuthedProjectsIndexRoute: typeof AdminAuthedProjectsIndexRoute
 }
 
 const AdminAuthedRouteRouteChildren: AdminAuthedRouteRouteChildren = {
   AdminAuthedIndexRoute: AdminAuthedIndexRoute,
+  AdminAuthedProjectsProjectIdRoute: AdminAuthedProjectsProjectIdRoute,
+  AdminAuthedProjectsNewRoute: AdminAuthedProjectsNewRoute,
+  AdminAuthedProjectsIndexRoute: AdminAuthedProjectsIndexRoute,
 }
 
 const AdminAuthedRouteRouteWithChildren =

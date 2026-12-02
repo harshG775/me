@@ -1,13 +1,9 @@
 import { sql } from "drizzle-orm";
 import { check, index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
+import { PROJECT_CATEGORIES, SOCIAL_PLATFORMS } from "#/lib/portfolio/constants";
+
 import { createdAt, id, sortOrder, stringList, updatedAt } from "./columns";
-
-export const SOCIAL_PLATFORMS = ["github", "linkedin"] as const;
-export type SocialPlatform = (typeof SOCIAL_PLATFORMS)[number];
-
-export const PROJECT_CATEGORIES = ["Professional", "Personal", "Open source"] as const;
-export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 
 export const PROFILE_ID = "main";
 

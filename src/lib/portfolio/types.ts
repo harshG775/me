@@ -1,4 +1,4 @@
-import type { SocialPlatform } from "#/lib/db/schema";
+import type { SocialPlatform } from "./constants";
 
 /** What the public pages render. Built from the database rows in `portfolio.server.ts`. */
 export type { SocialPlatform };

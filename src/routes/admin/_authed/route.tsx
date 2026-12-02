@@ -1,6 +1,21 @@
-import { Outlet, createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { Link, Outlet, createFileRoute, redirect, useLocation, useNavigate } from "@tanstack/react-router";
+import { ExternalLinkIcon, FolderIcon, LayoutDashboardIcon, LogOutIcon } from "lucide-react";
 
-import { Button } from "#/components/ui/button";
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarGroup,
+    SidebarGroupContent,
+    SidebarHeader,
+    SidebarInset,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+    SidebarProvider,
+    SidebarTrigger,
+} from "#/components/ui/sidebar";
+import { Toaster } from "#/components/ui/sonner";
 import { authClient } from "#/lib/auth/auth-client";
 import { getSession } from "#/lib/auth/session.functions";
 
@@ -14,8 +29,14 @@ export const Route = createFileRoute("/admin/_authed")({
     component: AdminLayout,
 });
 
+const navItems = [
+    { to: "/admin", label: "Dashboard", icon: LayoutDashboardIcon, exact: true },
+    { to: "/admin/projects", label: "Projects", icon: FolderIcon, exact: false },
+] as const;
+
 function AdminLayout() {
     const { session } = Route.useRouteContext();
+    const { pathname } = useLocation();
     const navigate = useNavigate();
 
     async function signOut() {
@@ -24,19 +45,57 @@ function AdminLayout() {
     }
 
     return (
-        <div className="min-h-svh">
-            <header className="flex items-center justify-between border-b px-6 py-3">
-                <span className="font-semibold">Admin</span>
-                <div className="flex items-center gap-3">
-                    <span className="text-sm text-muted-foreground">{session.user.email}</span>
-                    <Button variant="outline" size="sm" onClick={signOut}>
-                        Sign out
-                    </Button>
+        <SidebarProvider>
+            <Sidebar>
+                <SidebarHeader>
+                    <span className="px-2 py-1 text-base font-semibold">Admin</span>
+                </SidebarHeader>
+                <SidebarContent>
+                    <SidebarGroup>
+                        <SidebarGroupContent>
+                            <SidebarMenu>
+                                {navItems.map((item) => (
+                                    <SidebarMenuItem key={item.to}>
+                                        <SidebarMenuButton
+                                            isActive={item.exact ? pathname === item.to : pathname.startsWith(item.to)}
+                                            render={<Link to={item.to} />}
+                                        >
+                                            <item.icon />
+                                            <span>{item.label}</span>
+                                        </SidebarMenuButton>
+                                    </SidebarMenuItem>
+                                ))}
+                            </SidebarMenu>
+                        </SidebarGroupContent>
+                    </SidebarGroup>
+                </SidebarContent>
+                <SidebarFooter>
+                    <p className="truncate px-2 text-xs text-muted-foreground">{session.user.email}</p>
+                    <SidebarMenu>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton render={<a href="/" target="_blank" rel="noreferrer" />}>
+                                <ExternalLinkIcon />
+                                <span>View site</span>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton onClick={signOut}>
+                                <LogOutIcon />
+                                <span>Sign out</span>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    </SidebarMenu>
+                </SidebarFooter>
+            </Sidebar>
+            <SidebarInset>
+                <header className="flex h-12 items-center gap-2 border-b px-4">
+                    <SidebarTrigger />
+                </header>
+                <div className="p-6">
+                    <Outlet />
                 </div>
-            </header>
-            <main className="mx-auto max-w-5xl p-6">
-                <Outlet />
-            </main>
-        </div>
+            </SidebarInset>
+            <Toaster position="bottom-right" />
+        </SidebarProvider>
     );
 }
