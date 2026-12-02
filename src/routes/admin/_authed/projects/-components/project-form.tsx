@@ -3,13 +3,13 @@ import { Link } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { FormField } from "#/components/admin/form-field";
+import { MarkdownField } from "#/components/admin/markdown-field";
 import { StringListInput } from "#/components/admin/string-list-input";
+import { TextField } from "#/components/admin/text-field";
 import { Button } from "#/components/ui/button";
-import { Input } from "#/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "#/components/ui/native-select";
 import { Switch } from "#/components/ui/switch";
-import { Textarea } from "#/components/ui/textarea";
-import { projectInputSchema, type ProjectInput } from "#/lib/admin/project.schema";
+import { projectInputSchema, slugify, type ProjectInput } from "#/lib/admin/project.schema";
 import { PROJECT_CATEGORIES } from "#/lib/portfolio/constants";
 
 /** Empty stack rows are allowed while editing and dropped on submit. */
@@ -32,126 +32,154 @@ export function ProjectForm({ defaultValues, submitLabel, onSubmit }: ProjectFor
 
     return (
         <form
-            className="max-w-2xl space-y-6"
+            className="max-w-2xl space-y-10"
             onSubmit={(event) => {
                 event.preventDefault();
                 event.stopPropagation();
                 void form.handleSubmit();
             }}
         >
-            <form.Field name="title">
-                {(field) => (
-                    <FormField label="Title" htmlFor={field.name} error={field.state.meta.errors[0]?.message}>
-                        <Input
-                            id={field.name}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
-                        />
-                    </FormField>
-                )}
-            </form.Field>
+            <fieldset className="space-y-6">
+                <legend className="mb-4 text-lg font-semibold">Overview</legend>
+                <form.Field name="title">{(field) => <TextField field={field} label="Title" />}</form.Field>
 
-            <form.Field name="category">
-                {(field) => (
-                    <FormField label="Category" htmlFor={field.name}>
-                        <NativeSelect
-                            id={field.name}
-                            value={field.state.value}
-                            onChange={(event) => field.handleChange(event.target.value as ProjectInput["category"])}
-                        >
-                            {PROJECT_CATEGORIES.map((category) => (
-                                <NativeSelectOption key={category} value={category}>
-                                    {category}
-                                </NativeSelectOption>
-                            ))}
-                        </NativeSelect>
-                    </FormField>
-                )}
-            </form.Field>
+                <div className="grid gap-6 sm:grid-cols-3">
+                    <form.Field name="category">
+                        {(field) => (
+                            <FormField label="Category" htmlFor={field.name}>
+                                <NativeSelect
+                                    id={field.name}
+                                    value={field.state.value}
+                                    onChange={(event) =>
+                                        field.handleChange(event.target.value as ProjectInput["category"])
+                                    }
+                                >
+                                    {PROJECT_CATEGORIES.map((category) => (
+                                        <NativeSelectOption key={category} value={category}>
+                                            {category}
+                                        </NativeSelectOption>
+                                    ))}
+                                </NativeSelect>
+                            </FormField>
+                        )}
+                    </form.Field>
+                    <form.Field name="year">
+                        {(field) => <TextField field={field} label="Year" placeholder="2025" />}
+                    </form.Field>
+                    <form.Field name="role">
+                        {(field) => <TextField field={field} label="Your role" placeholder="Lead engineer" />}
+                    </form.Field>
+                </div>
 
-            <form.Field name="description">
-                {(field) => (
-                    <FormField label="Description" htmlFor={field.name} error={field.state.meta.errors[0]?.message}>
-                        <Textarea
-                            id={field.name}
+                <form.Field name="description">
+                    {(field) => (
+                        <TextField
+                            field={field}
+                            label="Description"
+                            hint="One or two sentences, shown in the project list."
                             rows={3}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
                         />
-                    </FormField>
-                )}
-            </form.Field>
-
-            <form.Field name="detail">
-                {(field) => (
-                    <FormField
-                        label="Problem"
-                        htmlFor={field.name}
-                        hint="Shown as the problem on the featured project, and as extra detail on the others."
-                        error={field.state.meta.errors[0]?.message}
-                    >
-                        <Textarea
-                            id={field.name}
+                    )}
+                </form.Field>
+                <form.Field name="detail">
+                    {(field) => (
+                        <TextField
+                            field={field}
+                            label="The problem"
+                            hint="What needed solving. Shown on the project page."
                             rows={3}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
                         />
-                    </FormField>
-                )}
-            </form.Field>
-
-            <form.Field name="result">
-                {(field) => (
-                    <FormField label="Result" htmlFor={field.name} error={field.state.meta.errors[0]?.message}>
-                        <Textarea
-                            id={field.name}
+                    )}
+                </form.Field>
+                <form.Field name="result">
+                    {(field) => (
+                        <TextField
+                            field={field}
+                            label="The result"
+                            hint="The outcome, ideally with numbers."
                             rows={2}
-                            value={field.state.value}
-                            onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
                         />
-                    </FormField>
-                )}
-            </form.Field>
+                    )}
+                </form.Field>
 
-            <form.Field name="stack">
-                {(field) => (
-                    <FormField label="Tech stack" htmlFor={field.name} error={field.state.meta.errors[0]?.message}>
-                        <StringListInput
+                <form.Field name="stack">
+                    {(field) => (
+                        <FormField label="Tech stack" htmlFor={field.name} error={field.state.meta.errors[0]?.message}>
+                            <StringListInput
+                                value={field.state.value}
+                                onChange={field.handleChange}
+                                itemLabel="stack item"
+                                addLabel="Add technology"
+                                placeholder="e.g. TanStack Start"
+                            />
+                        </FormField>
+                    )}
+                </form.Field>
+            </fieldset>
+
+            <fieldset className="space-y-6">
+                <legend className="mb-4 text-lg font-semibold">Case-study page</legend>
+                <form.Field name="slug">
+                    {(field) => (
+                        <div className="space-y-2">
+                            <TextField
+                                field={field}
+                                label="URL slug"
+                                hint="The page lives at /projects/<slug>. Leave empty for no page of its own."
+                                placeholder="my-project"
+                            />
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={() => field.handleChange(slugify(form.getFieldValue("title")))}
+                            >
+                                Generate from title
+                            </Button>
+                        </div>
+                    )}
+                </form.Field>
+                <form.Field name="coverUrl">
+                    {(field) => (
+                        <TextField
+                            field={field}
+                            label="Cover image"
+                            hint="Optional. A /path or full URL."
+                            placeholder="https://"
+                        />
+                    )}
+                </form.Field>
+                <form.Field name="body">
+                    {(field) => (
+                        <MarkdownField
+                            id={field.name}
+                            label="Write-up"
+                            hint="Markdown. Shown below the problem and result."
                             value={field.state.value}
                             onChange={field.handleChange}
-                            itemLabel="stack item"
-                            addLabel="Add technology"
-                            placeholder="e.g. TanStack Start"
-                        />
-                    </FormField>
-                )}
-            </form.Field>
-
-            <form.Field name="href">
-                {(field) => (
-                    <FormField
-                        label="Link"
-                        htmlFor={field.name}
-                        hint="Optional. Makes the project clickable on the site."
-                        error={field.state.meta.errors[0]?.message}
-                    >
-                        <Input
-                            id={field.name}
-                            type="url"
-                            placeholder="https://"
-                            value={field.state.value}
                             onBlur={field.handleBlur}
-                            onChange={(event) => field.handleChange(event.target.value)}
+                            error={(field.state.meta.errors[0] as { message?: string } | undefined)?.message}
                         />
-                    </FormField>
-                )}
-            </form.Field>
+                    )}
+                </form.Field>
+            </fieldset>
 
-            <div className="flex flex-wrap gap-8">
+            <fieldset className="space-y-6">
+                <legend className="mb-4 text-lg font-semibold">Links</legend>
+                <div className="grid gap-6 sm:grid-cols-2">
+                    <form.Field name="href">
+                        {(field) => <TextField field={field} label="Live site" type="url" placeholder="https://" />}
+                    </form.Field>
+                    <form.Field name="repoUrl">
+                        {(field) => (
+                            <TextField field={field} label="Source code" type="url" placeholder="https://github.com/" />
+                        )}
+                    </form.Field>
+                </div>
+            </fieldset>
+
+            <fieldset className="space-y-4">
+                <legend className="mb-4 text-lg font-semibold">Visibility</legend>
                 <form.Field name="isPublished">
                     {(field) => (
                         <div className="flex items-center gap-3">
@@ -172,13 +200,13 @@ export function ProjectForm({ defaultValues, submitLabel, onSubmit }: ProjectFor
                         </div>
                     )}
                 </form.Field>
-            </div>
+            </fieldset>
 
             <div className="flex gap-3">
                 <form.Subscribe selector={(state) => state.isSubmitting}>
                     {(isSubmitting) => (
                         <Button type="submit" disabled={isSubmitting}>
-                            {isSubmitting ? "Saving…" : submitLabel}
+                            {isSubmitting ? "Saving..." : submitLabel}
                         </Button>
                     )}
                 </form.Subscribe>

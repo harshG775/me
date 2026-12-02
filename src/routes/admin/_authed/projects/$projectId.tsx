@@ -27,7 +27,11 @@ function EditProjectPage() {
 
     async function onSubmit(values: ProjectInput) {
         try {
-            await update({ data: { id: row.id, values } });
+            const result = await update({ data: { id: row.id, values } });
+            if (!result.ok) {
+                toast.error(result.message);
+                return;
+            }
             await router.invalidate();
             toast.success("Project saved");
             await navigate({ to: "/admin/projects" });
@@ -44,11 +48,17 @@ function EditProjectPage() {
                 defaultValues={{
                     category: row.category,
                     title: row.title,
+                    slug: row.slug ?? "",
+                    year: row.year ? String(row.year) : "",
+                    role: row.role ?? "",
                     description: row.description,
+                    body: row.body,
+                    coverUrl: row.coverUrl ?? "",
                     detail: row.detail ?? "",
                     result: row.result ?? "",
                     stack: row.stack,
                     href: row.href ?? "",
+                    repoUrl: row.repoUrl ?? "",
                     isFeatured: row.isFeatured,
                     isPublished: row.isPublished,
                 }}

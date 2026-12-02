@@ -16,7 +16,11 @@ function NewProjectPage() {
 
     async function onSubmit(values: ProjectInput) {
         try {
-            await create({ data: values });
+            const result = await create({ data: values });
+            if (!result.ok) {
+                toast.error(result.message);
+                return;
+            }
             await router.invalidate();
             toast.success("Project created");
             await navigate({ to: "/admin/projects" });
