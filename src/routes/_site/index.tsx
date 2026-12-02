@@ -1,27 +1,80 @@
-import { createFileRoute, getRouteApi } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
-import { About } from "./-components/sections/about";
-import { Contact } from "./-components/sections/contact";
-import { Experience } from "./-components/sections/experience";
-import { Hero } from "./-components/sections/hero";
-import { Skills } from "./-components/sections/skills";
-import { Work } from "./-components/sections/work";
+import { ExperienceList } from "#/components/site/experience-list";
+import { Hero } from "#/components/site/hero";
+import { ProjectList } from "#/components/site/project-row";
+import { Container, Section } from "#/components/site/section";
+import { SiteLink } from "#/components/site/site-link";
+import { socialMeta } from "#/components/site/social";
+import { getHomePage } from "#/lib/portfolio/portfolio.functions";
 
-const siteRoute = getRouteApi("/_site");
+export const Route = createFileRoute("/_site/")({
+    loader: () => getHomePage(),
+    component: HomePage,
+});
 
-export const Route = createFileRoute("/_site/")({ component: HomePage });
+const moreLink =
+    "font-mono text-xs tracking-wider text-muted-foreground uppercase transition-colors hover:text-primary";
 
 function HomePage() {
-    const { hero, work, experience, about, skills, contact } = siteRoute.useLoaderData();
+    const { hero, intro, projects, experience, contact } = Route.useLoaderData();
 
     return (
-        <main id="top" className="pt-12">
-            <Hero hero={hero} />
-            <Work featured={work.featured} more={work.more} />
-            <Experience experience={experience} />
-            <About about={about} />
-            <Skills skills={skills} />
-            <Contact contact={contact} />
+        <main id="top">
+            <Hero hero={hero} intro={intro} />
+
+            <Container>
+                <Section
+                    id="work"
+                    eyebrow="Selected work"
+                    title="Things I've built"
+                    action={
+                        <SiteLink href="/projects" className={moreLink}>
+                            All projects &rarr;
+                        </SiteLink>
+                    }
+                >
+                    <ProjectList projects={projects} />
+                </Section>
+
+                <Section
+                    id="experience"
+                    eyebrow="Experience"
+                    title="Where I've worked"
+                    action={
+                        <SiteLink href="/about" className={moreLink}>
+                            Full story &rarr;
+                        </SiteLink>
+                    }
+                >
+                    <ExperienceList items={experience} />
+                </Section>
+
+                <Section id="contact" eyebrow="Contact" title={contact.heading}>
+                    <p className="max-w-prose text-base leading-relaxed text-muted-foreground sm:text-lg">
+                        {contact.body}
+                    </p>
+                    <a
+                        href={`mailto:${contact.email}`}
+                        className="mt-6 inline-block font-heading text-3xl underline decoration-1 underline-offset-8 transition-colors hover:text-primary sm:text-4xl"
+                    >
+                        {contact.email}
+                    </a>
+                    <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                        {contact.socialLinks.map(({ platform, url }) => (
+                            <li key={platform}>
+                                <SiteLink
+                                    href={url}
+                                    className="text-muted-foreground transition-colors hover:text-foreground"
+                                >
+                                    {socialMeta[platform].label} &#8599;
+                                </SiteLink>
+                            </li>
+                        ))}
+                        <li className="text-muted-foreground">{contact.location}</li>
+                    </ul>
+                </Section>
+            </Container>
         </main>
     );
 }

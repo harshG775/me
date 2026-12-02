@@ -1,12 +1,11 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
 
-import { getPortfolio } from "#/lib/portfolio/portfolio.functions";
-
-import { Footer } from "./-components/footer";
-import { Header } from "./-components/header";
+import { SiteFooter } from "#/components/site/site-footer";
+import { SiteHeader } from "#/components/site/site-header";
+import { getSiteChrome } from "#/lib/portfolio/portfolio.functions";
 
 export const Route = createFileRoute("/_site")({
-    loader: () => getPortfolio(),
+    loader: () => getSiteChrome(),
     head: ({ loaderData }) => ({
         meta: loaderData
             ? [
@@ -21,13 +20,15 @@ export const Route = createFileRoute("/_site")({
 });
 
 function SiteLayout() {
-    const { header, footer } = Route.useLoaderData();
+    const { name, nav, footer } = Route.useLoaderData();
 
     return (
-        <>
-            <Header header={header} />
-            <Outlet />
-            <Footer footer={footer} />
-        </>
+        <div className="flex min-h-svh flex-col">
+            <SiteHeader name={name} nav={nav} />
+            <div className="flex-1">
+                <Outlet />
+            </div>
+            <SiteFooter name={name} nav={nav} footer={footer} />
+        </div>
     );
 }

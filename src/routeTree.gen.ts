@@ -10,10 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SiteRouteRouteImport } from './routes/_site/route'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
+import { Route as SiteAboutRouteImport } from './routes/_site/about'
 import { Route as AdminAuthedRouteRouteImport } from './routes/admin/_authed/route'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as SiteProjectsIndexRouteImport } from './routes/_site/projects/index'
+import { Route as SiteProjectsSlugRouteImport } from './routes/_site/projects/$slug'
 import { Route as AdminAuthedIndexRouteImport } from './routes/admin/_authed/index'
 import { Route as AdminAuthedLinksRouteImport } from './routes/admin/_authed/links'
 import { Route as AdminAuthedProfileRouteImport } from './routes/admin/_authed/profile'
@@ -32,9 +37,24 @@ const SiteRouteRoute = SiteRouteRouteImport.update({
   id: '/_site',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
+const SiteAboutRoute = SiteAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => SiteRouteRoute,
 } as any)
 const AdminAuthedRouteRoute = AdminAuthedRouteRouteImport.update({
@@ -51,6 +71,16 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/api/health',
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SiteProjectsIndexRoute = SiteProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
+const SiteProjectsSlugRoute = SiteProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
+  getParentRoute: () => SiteRouteRoute,
 } as any)
 const AdminAuthedIndexRoute = AdminAuthedIndexRouteImport.update({
   id: '/',
@@ -126,12 +156,17 @@ const AdminAuthedSkillsNewRoute = AdminAuthedSkillsNewRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AdminAuthedRouteRouteWithChildren
+  '/about': typeof SiteAboutRoute
   '/admin/login': typeof AdminLoginRoute
   '/api/health': typeof ApiHealthRoute
+  '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/links': typeof AdminAuthedLinksRoute
   '/admin/profile': typeof AdminAuthedProfileRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/projects/': typeof SiteProjectsIndexRoute
   '/admin/': typeof AdminAuthedIndexRoute
   '/admin/experience/$experienceId': typeof AdminAuthedExperienceExperienceIdRoute
   '/admin/experience/new': typeof AdminAuthedExperienceNewRoute
@@ -144,12 +179,17 @@ export interface FileRoutesByFullPath {
   '/admin/skills/': typeof AdminAuthedSkillsIndexRoute
 }
 export interface FileRoutesByTo {
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/about': typeof SiteAboutRoute
   '/admin/login': typeof AdminLoginRoute
   '/api/health': typeof ApiHealthRoute
   '/': typeof SiteIndexRoute
+  '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/links': typeof AdminAuthedLinksRoute
   '/admin/profile': typeof AdminAuthedProfileRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/projects': typeof SiteProjectsIndexRoute
   '/admin': typeof AdminAuthedIndexRoute
   '/admin/experience/$experienceId': typeof AdminAuthedExperienceExperienceIdRoute
   '/admin/experience/new': typeof AdminAuthedExperienceNewRoute
@@ -164,13 +204,18 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_site': typeof SiteRouteRouteWithChildren
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/_authed': typeof AdminAuthedRouteRouteWithChildren
+  '/_site/about': typeof SiteAboutRoute
   '/admin/login': typeof AdminLoginRoute
   '/api/health': typeof ApiHealthRoute
   '/_site/': typeof SiteIndexRoute
+  '/_site/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/_authed/links': typeof AdminAuthedLinksRoute
   '/admin/_authed/profile': typeof AdminAuthedProfileRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_site/projects/': typeof SiteProjectsIndexRoute
   '/admin/_authed/': typeof AdminAuthedIndexRoute
   '/admin/_authed/experience/$experienceId': typeof AdminAuthedExperienceExperienceIdRoute
   '/admin/_authed/experience/new': typeof AdminAuthedExperienceNewRoute
@@ -186,12 +231,17 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/admin'
+    | '/about'
     | '/admin/login'
     | '/api/health'
+    | '/projects/$slug'
     | '/admin/links'
     | '/admin/profile'
     | '/api/auth/$'
+    | '/projects/'
     | '/admin/'
     | '/admin/experience/$experienceId'
     | '/admin/experience/new'
@@ -204,12 +254,17 @@ export interface FileRouteTypes {
     | '/admin/skills/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/about'
     | '/admin/login'
     | '/api/health'
     | '/'
+    | '/projects/$slug'
     | '/admin/links'
     | '/admin/profile'
     | '/api/auth/$'
+    | '/projects'
     | '/admin'
     | '/admin/experience/$experienceId'
     | '/admin/experience/new'
@@ -223,13 +278,18 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_site'
+    | '/robots.txt'
+    | '/sitemap.xml'
     | '/admin/_authed'
+    | '/_site/about'
     | '/admin/login'
     | '/api/health'
     | '/_site/'
+    | '/_site/projects/$slug'
     | '/admin/_authed/links'
     | '/admin/_authed/profile'
     | '/api/auth/$'
+    | '/_site/projects/'
     | '/admin/_authed/'
     | '/admin/_authed/experience/$experienceId'
     | '/admin/_authed/experience/new'
@@ -244,6 +304,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   SiteRouteRoute: typeof SiteRouteRouteWithChildren
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AdminAuthedRouteRoute: typeof AdminAuthedRouteRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
   ApiHealthRoute: typeof ApiHealthRoute
@@ -259,11 +321,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_site/': {
       id: '/_site/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
+    '/_site/about': {
+      id: '/_site/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof SiteAboutRouteImport
       parentRoute: typeof SiteRouteRoute
     }
     '/admin/_authed': {
@@ -286,6 +369,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/health'
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_site/projects/': {
+      id: '/_site/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof SiteProjectsIndexRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
+    '/_site/projects/$slug': {
+      id: '/_site/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof SiteProjectsSlugRouteImport
+      parentRoute: typeof SiteRouteRoute
     }
     '/admin/_authed/': {
       id: '/admin/_authed/'
@@ -382,11 +479,17 @@ declare module '@tanstack/react-router' {
 }
 
 interface SiteRouteRouteChildren {
+  SiteAboutRoute: typeof SiteAboutRoute
   SiteIndexRoute: typeof SiteIndexRoute
+  SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
+  SiteProjectsIndexRoute: typeof SiteProjectsIndexRoute
 }
 
 const SiteRouteRouteChildren: SiteRouteRouteChildren = {
+  SiteAboutRoute: SiteAboutRoute,
   SiteIndexRoute: SiteIndexRoute,
+  SiteProjectsSlugRoute: SiteProjectsSlugRoute,
+  SiteProjectsIndexRoute: SiteProjectsIndexRoute,
 }
 
 const SiteRouteRouteWithChildren = SiteRouteRoute._addFileChildren(
@@ -429,6 +532,8 @@ const AdminAuthedRouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   SiteRouteRoute: SiteRouteRouteWithChildren,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   AdminAuthedRouteRoute: AdminAuthedRouteRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
   ApiHealthRoute: ApiHealthRoute,
