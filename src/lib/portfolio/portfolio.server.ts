@@ -1,3 +1,4 @@
+import { getRequest } from "@tanstack/react-start/server";
 import { asc, eq } from "drizzle-orm";
 
 import { db } from "#/lib/db";
@@ -147,7 +148,17 @@ export async function loadHomePage(): Promise<HomePage> {
         loadExperience(),
     ]);
 
+    const origin = new URL(getRequest().url).origin;
+
     return {
+        seo: {
+            title: row.metaTitle ?? row.fullName,
+            description: row.metaDescription ?? undefined,
+            url: `${origin}/`,
+            image: new URL(row.avatarUrl, origin).href,
+            siteName: row.fullName,
+            sameAs: socialLinks.map((link) => link.url),
+        },
         hero: buildHero(row, socialLinks),
         intro: row.aboutParagraphs[0],
         projects: projects.slice(0, 4).map(toProject),

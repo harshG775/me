@@ -78,7 +78,21 @@ export type ProjectPage = Project & {
     next?: ProjectLink;
 };
 
+/** What a page needs to describe itself to search engines and link previews. */
+export type HomeSeo = {
+    title: string;
+    description?: string;
+    /** Absolute URL of the home page. */
+    url: string;
+    /** Absolute URL of the share image. */
+    image: string;
+    siteName: string;
+    /** Profile URLs for structured data. */
+    sameAs: string[];
+};
+
 export type HomePage = {
+    seo: HomeSeo;
     hero: Hero;
     intro?: string;
     projects: Project[];

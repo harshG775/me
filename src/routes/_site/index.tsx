@@ -7,9 +7,33 @@ import { Container, Section } from "#/components/site/section";
 import { SiteLink } from "#/components/site/site-link";
 import { socialMeta } from "#/components/site/social";
 import { getHomePage } from "#/lib/portfolio/portfolio.functions";
+import { seo } from "#/lib/seo";
 
 export const Route = createFileRoute("/_site/")({
     loader: () => getHomePage(),
+    head: ({ loaderData }) => {
+        if (!loaderData) return {};
+        const { seo: page, hero } = loaderData;
+
+        return {
+            meta: [...seo(page)],
+            links: [{ rel: "canonical", href: page.url }],
+            scripts: [
+                {
+                    type: "application/ld+json",
+                    children: JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "Person",
+                        name: hero.avatarAlt,
+                        url: page.url,
+                        image: page.image,
+                        description: page.description,
+                        sameAs: page.sameAs,
+                    }),
+                },
+            ],
+        };
+    },
     component: HomePage,
 });
 
