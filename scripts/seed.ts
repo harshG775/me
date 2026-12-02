@@ -97,8 +97,9 @@ skills.forEach((group, position) => {
 
 [featuredWork, ...moreWork].forEach((item, position) => {
     const stack = item.stack ? list(item.stack, "·") : json([]);
+    const year = item.year === undefined ? "NULL" : item.year;
     statements.push(
-        `INSERT OR IGNORE INTO project (id, category, title, description, detail, result, stack, href, is_featured, is_published, sort_order) VALUES (${text(`seed-project-${position + 1}`)}, ${text(item.category)}, ${text(item.title)}, ${text(item.description)}, ${text(item.detail)}, ${text(item.result)}, ${stack}, ${text(item.href)}, ${position === 0 ? 1 : 0}, 1, ${position});`,
+        `INSERT OR IGNORE INTO project (id, category, title, slug, year, role, description, detail, result, stack, href, repo_url, is_featured, is_published, sort_order) VALUES (${text(`seed-project-${position + 1}`)}, ${text(item.category)}, ${text(item.title)}, ${text(item.slug)}, ${year}, ${text(item.role)}, ${text(item.description)}, ${text(item.detail)}, ${text(item.result)}, ${stack}, ${text(item.href)}, ${text(item.repoUrl)}, ${position === 0 ? 1 : 0}, 1, ${position});`,
     );
 });
 
