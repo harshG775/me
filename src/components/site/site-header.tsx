@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Container } from "#/components/site/section";
 import { SiteLink } from "#/components/site/site-link";
@@ -37,6 +37,40 @@ function useRevealOnScrollUp() {
     return visible;
 }
 
+/** Scroll distance, in pixels, over which the top bar fades from fully visible to gone. */
+const FADE_DISTANCE = 100;
+
+/**
+ * Fades an element out in step with the scroll position: opaque at the top, gone after FADE_DISTANCE pixels.
+ * It writes the style directly so scrolling doesn't re-render the page, and skips the fade when the user prefers
+ * reduced motion.
+ */
+function useScrollFade(ref: React.RefObject<HTMLElement | null>) {
+    useEffect(() => {
+        const element = ref.current;
+        if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        let frame = 0;
+        const apply = () => {
+            frame = 0;
+            const progress = Math.min(Math.max(window.scrollY / FADE_DISTANCE, 0), 1);
+            element.style.opacity = String(1 - progress);
+            // Once invisible, keep it out of the tab order too.
+            element.inert = progress >= 1;
+        };
+        const onScroll = () => {
+            if (!frame) frame = requestAnimationFrame(apply);
+        };
+
+        apply();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => {
+            window.removeEventListener("scroll", onScroll);
+            cancelAnimationFrame(frame);
+        };
+    }, [ref]);
+}
+
 const navLinkClass =
     "relative text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground after:absolute after:inset-x-0 after:-bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform data-[status=active]:after:scale-x-100 motion-reduce:after:transition-none";
 
@@ -53,24 +87,17 @@ function NavLinks({ nav }: Pick<SiteChrome, "nav">) {
 }
 
 /**
- * Two navigation bars that cross-fade. The full header sits at the top of the page and scrolls away with it. A
- * compact floating bar slides in from the top whenever you scroll back up, so the menu is always one gesture away.
+ * Two navigation bars. The full header is pinned to the top of the page and fades out as you scroll. A compact floating bar slides in from the top whenever you scroll back up, so the menu is always one
+ * gesture away.
  */
 export function SiteHeader({ name, logoUrl, nav }: Pick<SiteChrome, "name" | "logoUrl" | "nav">) {
     const floatingVisible = useRevealOnScrollUp();
+    const headerRef = useRef<HTMLElement>(null);
+    useScrollFade(headerRef);
 
     return (
         <>
-            <header
-                inert={floatingVisible}
-                className={cn(
-                    // Cross-fades with the floating bar: fades in as it leaves, out as it arrives.
-                    "pt-3 transition-[translate,opacity] motion-reduce:transition-none",
-                    floatingVisible
-                        ? "-translate-y-2 opacity-0 duration-200 ease-in"
-                        : "translate-y-0 opacity-100 delay-100 duration-300 ease-out",
-                )}
-            >
+            <header ref={headerRef} className="sticky top-0 z-40 pt-3">
                 <Container className="flex h-12 items-center justify-between gap-6">
                     <Link to="/" aria-label={`${name}, home`} className="flex items-center gap-2.5">
                         <img src={logoUrl} alt="" width={32} height={32} className="size-8 rounded-full" />
