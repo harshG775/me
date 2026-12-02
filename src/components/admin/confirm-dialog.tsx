@@ -18,7 +18,7 @@ type ConfirmDialogProps = {
     title: string;
     description: string;
     confirmLabel?: string;
-    onConfirm: () => void | Promise<void>;
+    onConfirm: () => unknown;
 };
 
 export function ConfirmDialog({ trigger, title, description, confirmLabel = "Delete", onConfirm }: ConfirmDialogProps) {

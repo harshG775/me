@@ -3,16 +3,17 @@ import { eq } from "drizzle-orm";
 
 import { requireSession } from "#/lib/auth/session.server";
 import { db } from "#/lib/db";
-import { post, project } from "#/lib/db/schema";
+import { experience, project, skill } from "#/lib/db/schema";
 
 export const getDashboardStats = createServerFn({ method: "GET" }).handler(async () => {
     await requireSession();
 
-    const [published, drafts, projects] = await Promise.all([
-        db.$count(post, eq(post.status, "published")),
-        db.$count(post, eq(post.status, "draft")),
+    const [projects, publishedProjects, experiences, skills] = await Promise.all([
         db.$count(project),
+        db.$count(project, eq(project.isPublished, true)),
+        db.$count(experience),
+        db.$count(skill),
     ]);
 
-    return { published, drafts, projects };
+    return { projects, publishedProjects, experiences, skills };
 });

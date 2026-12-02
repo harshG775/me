@@ -1,4 +1,5 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
+import { ErrorFallback } from "./components/error-fallback";
 import { NotFound } from "./components/not-found";
 import { routeTree } from "./routeTree.gen";
 
@@ -15,6 +16,10 @@ export function getRouter() {
         scrollRestoration: true,
         defaultPreload: "intent",
         defaultNotFoundComponent: NotFound,
+        defaultErrorComponent: ErrorFallback,
+        // Only show a pending state for slow loads, and keep it up long enough not to flash.
+        defaultPendingMs: 200,
+        defaultPendingMinMs: 300,
         defaultPreloadStaleTime: 0,
     });
 

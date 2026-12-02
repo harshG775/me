@@ -1,5 +1,14 @@
 import { Link, Outlet, createFileRoute, redirect, useLocation, useNavigate } from "@tanstack/react-router";
-import { ExternalLinkIcon, FolderIcon, LayoutDashboardIcon, LogOutIcon } from "lucide-react";
+import {
+    BriefcaseIcon,
+    ExternalLinkIcon,
+    FolderIcon,
+    LayoutDashboardIcon,
+    LinkIcon,
+    LogOutIcon,
+    UserIcon,
+    WrenchIcon,
+} from "lucide-react";
 
 import {
     Sidebar,
@@ -31,7 +40,11 @@ export const Route = createFileRoute("/admin/_authed")({
 
 const navItems = [
     { to: "/admin", label: "Dashboard", icon: LayoutDashboardIcon, exact: true },
+    { to: "/admin/profile", label: "Profile", icon: UserIcon, exact: false },
     { to: "/admin/projects", label: "Projects", icon: FolderIcon, exact: false },
+    { to: "/admin/experience", label: "Experience", icon: BriefcaseIcon, exact: false },
+    { to: "/admin/skills", label: "Skills", icon: WrenchIcon, exact: false },
+    { to: "/admin/links", label: "Links and navigation", icon: LinkIcon, exact: false },
 ] as const;
 
 function AdminLayout() {

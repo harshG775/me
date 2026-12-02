@@ -6,8 +6,10 @@ import { getProject, updateProject } from "#/lib/admin/project.functions";
 import type { ProjectInput } from "#/lib/admin/project.schema";
 
 import { ProjectForm } from "./-components/project-form";
+import { FormSkeleton } from "#/components/admin/skeletons";
 
 export const Route = createFileRoute("/admin/_authed/projects/$projectId")({
+    pendingComponent: FormSkeleton,
     loader: async ({ params }) => {
         const row = await getProject({ data: { id: params.projectId } });
         if (!row) throw notFound();

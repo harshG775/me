@@ -3,6 +3,7 @@ import { asc, eq, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { projectInputSchema, type ProjectInput } from "#/lib/admin/project.schema";
+import { reorderSchema, sameIds } from "#/lib/admin/reorder";
 import { requireSession } from "#/lib/auth/session.server";
 import { db } from "#/lib/db";
 import { project } from "#/lib/db/schema";
@@ -85,22 +86,17 @@ export const deleteProject = createServerFn({ method: "POST" })
         await db.delete(project).where(eq(project.id, data.id));
     });
 
-export const moveProject = createServerFn({ method: "POST" })
-    .validator(idSchema.extend({ direction: z.enum(["up", "down"]) }))
+export const reorderProjects = createServerFn({ method: "POST" })
+    .validator(reorderSchema)
     .handler(async ({ data }) => {
         await requireSession();
 
-        const ids = (await db.select({ id: project.id }).from(project).orderBy(asc(project.sortOrder))).map(
-            (row) => row.id,
-        );
-        const from = ids.indexOf(data.id);
-        const to = data.direction === "up" ? from - 1 : from + 1;
-        if (from === -1 || to < 0 || to >= ids.length) return;
+        // Refuse a stale order (rows added or removed since the page loaded) instead of guessing.
+        const existing = (await db.select({ id: project.id }).from(project)).map((row) => row.id);
+        if (!sameIds(existing, data.ids))
+            throw new Response("The list changed. Reload and try again.", { status: 409 });
 
-        [ids[from], ids[to]] = [ids[to] as string, ids[from] as string];
-
-        // Renumber every row so the order stays dense and unambiguous.
-        const [first, ...rest] = ids.map((id, position) =>
+        const [first, ...rest] = data.ids.map((id, position) =>
             db.update(project).set({ sortOrder: position }).where(eq(project.id, id)),
         );
         if (first) await db.batch([first, ...rest]);
