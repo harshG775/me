@@ -98,7 +98,7 @@ export function SiteHeader({ name, logoUrl, nav }: Pick<SiteChrome, "name" | "lo
     return (
         <>
             <header ref={headerRef} className="sticky top-0 z-40 pt-3">
-                <Container className="flex h-12 items-center justify-between gap-6">
+                <Container size="wide" className="flex h-12 items-center justify-between gap-6">
                     <Link to="/" aria-label={`${name}, home`} className="flex items-center gap-2.5">
                         <img src={logoUrl} alt="" width={32} height={32} className="size-8 rounded-full" />
                         <span className="font-heading text-xl tracking-[0.02em]">{name}</span>

@@ -39,7 +39,19 @@ export function Section({
     );
 }
 
-/** The shared page column. */
-export function Container({ children, className }: { children: ReactNode; className?: string }) {
-    return <div className={cn("mx-auto w-full max-w-3xl px-5 sm:px-6", className)}>{children}</div>;
+/** The shared page column. `wide` is for the header and footer, which span further than the reading column. */
+export function Container({
+    children,
+    className,
+    size = "default",
+}: {
+    children: ReactNode;
+    className?: string;
+    size?: "default" | "wide";
+}) {
+    return (
+        <div className={cn("mx-auto w-full px-5 sm:px-6", size === "wide" ? "max-w-7xl" : "max-w-3xl", className)}>
+            {children}
+        </div>
+    );
 }
