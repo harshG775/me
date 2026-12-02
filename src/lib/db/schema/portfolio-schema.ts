@@ -104,12 +104,23 @@ export const project = sqliteTable(
         id: id(),
         category: text("category", { enum: PROJECT_CATEGORIES }).notNull(),
         title: text("title").notNull(),
+        /** URL segment of the case-study page. Null means the project has no page of its own. */
+        slug: text("slug").unique(),
+        year: integer("year"),
+        /** Your role on the project, e.g. "Lead front-end engineer". */
+        role: text("role"),
         description: text("description").notNull(),
+        /** Markdown for the case-study page. */
+        body: text("body").notNull().default(""),
+        /** Cover image: a /path or full URL. */
+        coverUrl: text("cover_url"),
         /** The problem the project solved. */
         detail: text("detail"),
         result: text("result"),
         stack: stringList("stack"),
+        /** Live site. */
         href: text("href"),
+        repoUrl: text("repo_url"),
         isFeatured: integer("is_featured", { mode: "boolean" }).notNull().default(false),
         isPublished: integer("is_published", { mode: "boolean" }).notNull().default(true),
         sortOrder: sortOrder(),
