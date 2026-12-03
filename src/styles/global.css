@@ -1,0 +1,9 @@
+@import "tailwindcss" source("../");
+@plugin "@tailwindcss/typography";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/eb-garamond";
+@import "@fontsource-variable/eb-garamond/wght-italic.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./base.css";
+@import "./patterns.css";

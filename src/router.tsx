@@ -1,24 +1,35 @@
-import { createRouter } from "@tanstack/react-router"
-import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query"
-import * as TanstackQuery from "./integrations/tanstack-query/root-provider"
+import { createRouter as createTanStackRouter } from "@tanstack/react-router";
+import { ErrorFallback } from "./components/error-fallback";
+import { NotFound } from "./components/not-found";
+import { routeTree } from "./routeTree.gen";
 
-// Import the generated route tree
-import { routeTree } from "./routeTree.gen.ts"
+import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
 
-// Create a new router instance
-export const getRouter = () => {
-    const rqContext = TanstackQuery.getContext()
+import { getContext } from "./integrations/tanstack-query/root-provider";
 
-    const router = createRouter({
+export function getRouter() {
+    const context = getContext();
+
+    const router = createTanStackRouter({
         routeTree,
-        context: {
-            ...rqContext,
-        },
-
+        context,
+        scrollRestoration: true,
         defaultPreload: "intent",
-    })
+        defaultNotFoundComponent: NotFound,
+        defaultErrorComponent: ErrorFallback,
+        // Only show a pending state for slow loads, and keep it up long enough not to flash.
+        defaultPendingMs: 200,
+        defaultPendingMinMs: 300,
+        defaultPreloadStaleTime: 0,
+    });
 
-    setupRouterSsrQueryIntegration({ router, queryClient: rqContext.queryClient })
+    setupRouterSsrQueryIntegration({ router, queryClient: context.queryClient });
 
-    return router
+    return router;
+}
+
+declare module "@tanstack/react-router" {
+    interface Register {
+        router: ReturnType<typeof getRouter>;
+    }
 }

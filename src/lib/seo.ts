@@ -1,67 +1,28 @@
-// https://realfavicongenerator.net/
-export const seo = ({
-    title,
-    description,
-    image,
-    type = "website",
-    url,
-    keywords,
-    twitterHandle,
-    appName, // iOS / PWA app title
-}: {
-    title: string
-    description?: string
-    image?: string
-    type?: string
-    url?: string
-    keywords?: string
-    twitterHandle?: `@${string}`
-    appName?: string
-}) => {
-    const tags = [
-        // Document title
+type SeoInput = {
+    title: string;
+    description?: string;
+    /** Absolute URL of this page. */
+    url: string;
+    /** Absolute URL of the share image. */
+    image?: string;
+    siteName: string;
+    type?: "website" | "article";
+};
+
+/** Title, description and Open Graph / Twitter tags, ready to spread into a route's `head.meta`. */
+export function seo({ title, description, url, image, siteName, type = "website" }: SeoInput) {
+    return [
         { title },
-
-        // Basic SEO
         ...(description ? [{ name: "description", content: description }] : []),
-        ...(keywords ? [{ name: "keywords", content: keywords }] : []),
-
-        // iOS / PWA
-        ...(appName
-            ? [
-                  { name: "apple-mobile-web-app-title", content: appName },
-                  { name: "application-name", content: appName },
-              ]
-            : []),
-
-        // Open Graph
         { property: "og:title", content: title },
         ...(description ? [{ property: "og:description", content: description }] : []),
-        ...(url ? [{ property: "og:url", content: url }] : []),
         { property: "og:type", content: type },
-
-        // Twitter
+        { property: "og:url", content: url },
+        { property: "og:site_name", content: siteName },
+        ...(image ? [{ property: "og:image", content: image }] : []),
+        { name: "twitter:card", content: "summary" },
         { name: "twitter:title", content: title },
         ...(description ? [{ name: "twitter:description", content: description }] : []),
-        ...(url ? [{ name: "twitter:url", content: url }] : []),
-
-        // Twitter handle
-        ...(twitterHandle
-            ? [
-                  { name: "twitter:creator", content: twitterHandle },
-                  { name: "twitter:site", content: twitterHandle },
-              ]
-            : []),
-
-        // Images
-        ...(image
-            ? [
-                  { name: "twitter:card", content: "summary_large_image" },
-                  { name: "twitter:image", content: image },
-                  { property: "og:image", content: image },
-              ]
-            : []),
-    ]
-
-    return tags
+        ...(image ? [{ name: "twitter:image", content: image }] : []),
+    ];
 }

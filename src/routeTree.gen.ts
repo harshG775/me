@@ -9,86 +9,535 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as ResumeIndexRouteImport } from './routes/resume/index'
-import { Route as ResumesResume_idRouteImport } from './routes/resumes/$resume_id'
+import { Route as SiteRouteRouteImport } from './routes/_site/route'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SiteIndexRouteImport } from './routes/_site/index'
+import { Route as SiteAboutRouteImport } from './routes/_site/about'
+import { Route as AdminAuthedRouteRouteImport } from './routes/admin/_authed/route'
+import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as SiteProjectsIndexRouteImport } from './routes/_site/projects/index'
+import { Route as SiteProjectsSlugRouteImport } from './routes/_site/projects/$slug'
+import { Route as AdminAuthedIndexRouteImport } from './routes/admin/_authed/index'
+import { Route as AdminAuthedLinksRouteImport } from './routes/admin/_authed/links'
+import { Route as AdminAuthedProfileRouteImport } from './routes/admin/_authed/profile'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as AdminAuthedExperienceIndexRouteImport } from './routes/admin/_authed/experience/index'
+import { Route as AdminAuthedExperienceExperienceIdRouteImport } from './routes/admin/_authed/experience/$experienceId'
+import { Route as AdminAuthedExperienceNewRouteImport } from './routes/admin/_authed/experience/new'
+import { Route as AdminAuthedProjectsIndexRouteImport } from './routes/admin/_authed/projects/index'
+import { Route as AdminAuthedProjectsProjectIdRouteImport } from './routes/admin/_authed/projects/$projectId'
+import { Route as AdminAuthedProjectsNewRouteImport } from './routes/admin/_authed/projects/new'
+import { Route as AdminAuthedSkillsIndexRouteImport } from './routes/admin/_authed/skills/index'
+import { Route as AdminAuthedSkillsSkillIdRouteImport } from './routes/admin/_authed/skills/$skillId'
+import { Route as AdminAuthedSkillsNewRouteImport } from './routes/admin/_authed/skills/new'
 
-const IndexRoute = IndexRouteImport.update({
+const SiteRouteRoute = SiteRouteRouteImport.update({
+  id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
+const SiteAboutRoute = SiteAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
+const AdminAuthedRouteRoute = AdminAuthedRouteRouteImport.update({
+  id: '/admin/_authed',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResumeIndexRoute = ResumeIndexRouteImport.update({
-  id: '/resume/',
-  path: '/resume/',
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResumesResume_idRoute = ResumesResume_idRouteImport.update({
-  id: '/resumes/$resume_id',
-  path: '/resumes/$resume_id',
+const ApiHealthRoute = ApiHealthRouteImport.update({
+  id: '/api/health',
+  path: '/api/health',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SiteProjectsIndexRoute = SiteProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
+const SiteProjectsSlugRoute = SiteProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
+const AdminAuthedIndexRoute = AdminAuthedIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminAuthedRouteRoute,
+} as any)
+const AdminAuthedLinksRoute = AdminAuthedLinksRouteImport.update({
+  id: '/links',
+  path: '/links',
+  getParentRoute: () => AdminAuthedRouteRoute,
+} as any)
+const AdminAuthedProfileRoute = AdminAuthedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AdminAuthedRouteRoute,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAuthedExperienceIndexRoute =
+  AdminAuthedExperienceIndexRouteImport.update({
+    id: '/experience/',
+    path: '/experience/',
+    getParentRoute: () => AdminAuthedRouteRoute,
+  } as any)
+const AdminAuthedExperienceExperienceIdRoute =
+  AdminAuthedExperienceExperienceIdRouteImport.update({
+    id: '/experience/$experienceId',
+    path: '/experience/$experienceId',
+    getParentRoute: () => AdminAuthedRouteRoute,
+  } as any)
+const AdminAuthedExperienceNewRoute =
+  AdminAuthedExperienceNewRouteImport.update({
+    id: '/experience/new',
+    path: '/experience/new',
+    getParentRoute: () => AdminAuthedRouteRoute,
+  } as any)
+const AdminAuthedProjectsIndexRoute =
+  AdminAuthedProjectsIndexRouteImport.update({
+    id: '/projects/',
+    path: '/projects/',
+    getParentRoute: () => AdminAuthedRouteRoute,
+  } as any)
+const AdminAuthedProjectsProjectIdRoute =
+  AdminAuthedProjectsProjectIdRouteImport.update({
+    id: '/projects/$projectId',
+    path: '/projects/$projectId',
+    getParentRoute: () => AdminAuthedRouteRoute,
+  } as any)
+const AdminAuthedProjectsNewRoute = AdminAuthedProjectsNewRouteImport.update({
+  id: '/projects/new',
+  path: '/projects/new',
+  getParentRoute: () => AdminAuthedRouteRoute,
+} as any)
+const AdminAuthedSkillsIndexRoute = AdminAuthedSkillsIndexRouteImport.update({
+  id: '/skills/',
+  path: '/skills/',
+  getParentRoute: () => AdminAuthedRouteRoute,
+} as any)
+const AdminAuthedSkillsSkillIdRoute =
+  AdminAuthedSkillsSkillIdRouteImport.update({
+    id: '/skills/$skillId',
+    path: '/skills/$skillId',
+    getParentRoute: () => AdminAuthedRouteRoute,
+  } as any)
+const AdminAuthedSkillsNewRoute = AdminAuthedSkillsNewRouteImport.update({
+  id: '/skills/new',
+  path: '/skills/new',
+  getParentRoute: () => AdminAuthedRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/resumes/$resume_id': typeof ResumesResume_idRoute
-  '/resume/': typeof ResumeIndexRoute
+  '/': typeof SiteIndexRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/admin': typeof AdminAuthedRouteRouteWithChildren
+  '/about': typeof SiteAboutRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/api/health': typeof ApiHealthRoute
+  '/projects/$slug': typeof SiteProjectsSlugRoute
+  '/admin/links': typeof AdminAuthedLinksRoute
+  '/admin/profile': typeof AdminAuthedProfileRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/projects/': typeof SiteProjectsIndexRoute
+  '/admin/': typeof AdminAuthedIndexRoute
+  '/admin/experience/$experienceId': typeof AdminAuthedExperienceExperienceIdRoute
+  '/admin/experience/new': typeof AdminAuthedExperienceNewRoute
+  '/admin/projects/$projectId': typeof AdminAuthedProjectsProjectIdRoute
+  '/admin/projects/new': typeof AdminAuthedProjectsNewRoute
+  '/admin/skills/$skillId': typeof AdminAuthedSkillsSkillIdRoute
+  '/admin/skills/new': typeof AdminAuthedSkillsNewRoute
+  '/admin/experience/': typeof AdminAuthedExperienceIndexRoute
+  '/admin/projects/': typeof AdminAuthedProjectsIndexRoute
+  '/admin/skills/': typeof AdminAuthedSkillsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/resumes/$resume_id': typeof ResumesResume_idRoute
-  '/resume': typeof ResumeIndexRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/about': typeof SiteAboutRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/api/health': typeof ApiHealthRoute
+  '/': typeof SiteIndexRoute
+  '/projects/$slug': typeof SiteProjectsSlugRoute
+  '/admin/links': typeof AdminAuthedLinksRoute
+  '/admin/profile': typeof AdminAuthedProfileRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/projects': typeof SiteProjectsIndexRoute
+  '/admin': typeof AdminAuthedIndexRoute
+  '/admin/experience/$experienceId': typeof AdminAuthedExperienceExperienceIdRoute
+  '/admin/experience/new': typeof AdminAuthedExperienceNewRoute
+  '/admin/projects/$projectId': typeof AdminAuthedProjectsProjectIdRoute
+  '/admin/projects/new': typeof AdminAuthedProjectsNewRoute
+  '/admin/skills/$skillId': typeof AdminAuthedSkillsSkillIdRoute
+  '/admin/skills/new': typeof AdminAuthedSkillsNewRoute
+  '/admin/experience': typeof AdminAuthedExperienceIndexRoute
+  '/admin/projects': typeof AdminAuthedProjectsIndexRoute
+  '/admin/skills': typeof AdminAuthedSkillsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/resumes/$resume_id': typeof ResumesResume_idRoute
-  '/resume/': typeof ResumeIndexRoute
+  '/_site': typeof SiteRouteRouteWithChildren
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/admin/_authed': typeof AdminAuthedRouteRouteWithChildren
+  '/_site/about': typeof SiteAboutRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/api/health': typeof ApiHealthRoute
+  '/_site/': typeof SiteIndexRoute
+  '/_site/projects/$slug': typeof SiteProjectsSlugRoute
+  '/admin/_authed/links': typeof AdminAuthedLinksRoute
+  '/admin/_authed/profile': typeof AdminAuthedProfileRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_site/projects/': typeof SiteProjectsIndexRoute
+  '/admin/_authed/': typeof AdminAuthedIndexRoute
+  '/admin/_authed/experience/$experienceId': typeof AdminAuthedExperienceExperienceIdRoute
+  '/admin/_authed/experience/new': typeof AdminAuthedExperienceNewRoute
+  '/admin/_authed/projects/$projectId': typeof AdminAuthedProjectsProjectIdRoute
+  '/admin/_authed/projects/new': typeof AdminAuthedProjectsNewRoute
+  '/admin/_authed/skills/$skillId': typeof AdminAuthedSkillsSkillIdRoute
+  '/admin/_authed/skills/new': typeof AdminAuthedSkillsNewRoute
+  '/admin/_authed/experience/': typeof AdminAuthedExperienceIndexRoute
+  '/admin/_authed/projects/': typeof AdminAuthedProjectsIndexRoute
+  '/admin/_authed/skills/': typeof AdminAuthedSkillsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/resumes/$resume_id' | '/resume/'
+  fullPaths:
+    | '/'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/admin'
+    | '/about'
+    | '/admin/login'
+    | '/api/health'
+    | '/projects/$slug'
+    | '/admin/links'
+    | '/admin/profile'
+    | '/api/auth/$'
+    | '/projects/'
+    | '/admin/'
+    | '/admin/experience/$experienceId'
+    | '/admin/experience/new'
+    | '/admin/projects/$projectId'
+    | '/admin/projects/new'
+    | '/admin/skills/$skillId'
+    | '/admin/skills/new'
+    | '/admin/experience/'
+    | '/admin/projects/'
+    | '/admin/skills/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/resumes/$resume_id' | '/resume'
-  id: '__root__' | '/' | '/resumes/$resume_id' | '/resume/'
+  to:
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/about'
+    | '/admin/login'
+    | '/api/health'
+    | '/'
+    | '/projects/$slug'
+    | '/admin/links'
+    | '/admin/profile'
+    | '/api/auth/$'
+    | '/projects'
+    | '/admin'
+    | '/admin/experience/$experienceId'
+    | '/admin/experience/new'
+    | '/admin/projects/$projectId'
+    | '/admin/projects/new'
+    | '/admin/skills/$skillId'
+    | '/admin/skills/new'
+    | '/admin/experience'
+    | '/admin/projects'
+    | '/admin/skills'
+  id:
+    | '__root__'
+    | '/_site'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/admin/_authed'
+    | '/_site/about'
+    | '/admin/login'
+    | '/api/health'
+    | '/_site/'
+    | '/_site/projects/$slug'
+    | '/admin/_authed/links'
+    | '/admin/_authed/profile'
+    | '/api/auth/$'
+    | '/_site/projects/'
+    | '/admin/_authed/'
+    | '/admin/_authed/experience/$experienceId'
+    | '/admin/_authed/experience/new'
+    | '/admin/_authed/projects/$projectId'
+    | '/admin/_authed/projects/new'
+    | '/admin/_authed/skills/$skillId'
+    | '/admin/_authed/skills/new'
+    | '/admin/_authed/experience/'
+    | '/admin/_authed/projects/'
+    | '/admin/_authed/skills/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  ResumesResume_idRoute: typeof ResumesResume_idRoute
-  ResumeIndexRoute: typeof ResumeIndexRoute
+  SiteRouteRoute: typeof SiteRouteRouteWithChildren
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  AdminAuthedRouteRoute: typeof AdminAuthedRouteRouteWithChildren
+  AdminLoginRoute: typeof AdminLoginRoute
+  ApiHealthRoute: typeof ApiHealthRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_site/': {
+      id: '/_site/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
+    '/_site/about': {
+      id: '/_site/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof SiteAboutRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
+    '/admin/_authed': {
+      id: '/admin/_authed'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminAuthedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/resume/': {
-      id: '/resume/'
-      path: '/resume'
-      fullPath: '/resume/'
-      preLoaderRoute: typeof ResumeIndexRouteImport
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/resumes/$resume_id': {
-      id: '/resumes/$resume_id'
-      path: '/resumes/$resume_id'
-      fullPath: '/resumes/$resume_id'
-      preLoaderRoute: typeof ResumesResume_idRouteImport
+    '/api/health': {
+      id: '/api/health'
+      path: '/api/health'
+      fullPath: '/api/health'
+      preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_site/projects/': {
+      id: '/_site/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof SiteProjectsIndexRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
+    '/_site/projects/$slug': {
+      id: '/_site/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof SiteProjectsSlugRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
+    '/admin/_authed/': {
+      id: '/admin/_authed/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminAuthedIndexRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/links': {
+      id: '/admin/_authed/links'
+      path: '/links'
+      fullPath: '/admin/links'
+      preLoaderRoute: typeof AdminAuthedLinksRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/profile': {
+      id: '/admin/_authed/profile'
+      path: '/profile'
+      fullPath: '/admin/profile'
+      preLoaderRoute: typeof AdminAuthedProfileRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/_authed/experience/': {
+      id: '/admin/_authed/experience/'
+      path: '/experience'
+      fullPath: '/admin/experience/'
+      preLoaderRoute: typeof AdminAuthedExperienceIndexRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/experience/$experienceId': {
+      id: '/admin/_authed/experience/$experienceId'
+      path: '/experience/$experienceId'
+      fullPath: '/admin/experience/$experienceId'
+      preLoaderRoute: typeof AdminAuthedExperienceExperienceIdRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/experience/new': {
+      id: '/admin/_authed/experience/new'
+      path: '/experience/new'
+      fullPath: '/admin/experience/new'
+      preLoaderRoute: typeof AdminAuthedExperienceNewRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/projects/': {
+      id: '/admin/_authed/projects/'
+      path: '/projects'
+      fullPath: '/admin/projects/'
+      preLoaderRoute: typeof AdminAuthedProjectsIndexRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/projects/$projectId': {
+      id: '/admin/_authed/projects/$projectId'
+      path: '/projects/$projectId'
+      fullPath: '/admin/projects/$projectId'
+      preLoaderRoute: typeof AdminAuthedProjectsProjectIdRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/projects/new': {
+      id: '/admin/_authed/projects/new'
+      path: '/projects/new'
+      fullPath: '/admin/projects/new'
+      preLoaderRoute: typeof AdminAuthedProjectsNewRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/skills/': {
+      id: '/admin/_authed/skills/'
+      path: '/skills'
+      fullPath: '/admin/skills/'
+      preLoaderRoute: typeof AdminAuthedSkillsIndexRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/skills/$skillId': {
+      id: '/admin/_authed/skills/$skillId'
+      path: '/skills/$skillId'
+      fullPath: '/admin/skills/$skillId'
+      preLoaderRoute: typeof AdminAuthedSkillsSkillIdRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/skills/new': {
+      id: '/admin/_authed/skills/new'
+      path: '/skills/new'
+      fullPath: '/admin/skills/new'
+      preLoaderRoute: typeof AdminAuthedSkillsNewRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
     }
   }
 }
 
+interface SiteRouteRouteChildren {
+  SiteAboutRoute: typeof SiteAboutRoute
+  SiteIndexRoute: typeof SiteIndexRoute
+  SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
+  SiteProjectsIndexRoute: typeof SiteProjectsIndexRoute
+}
+
+const SiteRouteRouteChildren: SiteRouteRouteChildren = {
+  SiteAboutRoute: SiteAboutRoute,
+  SiteIndexRoute: SiteIndexRoute,
+  SiteProjectsSlugRoute: SiteProjectsSlugRoute,
+  SiteProjectsIndexRoute: SiteProjectsIndexRoute,
+}
+
+const SiteRouteRouteWithChildren = SiteRouteRoute._addFileChildren(
+  SiteRouteRouteChildren,
+)
+
+interface AdminAuthedRouteRouteChildren {
+  AdminAuthedLinksRoute: typeof AdminAuthedLinksRoute
+  AdminAuthedProfileRoute: typeof AdminAuthedProfileRoute
+  AdminAuthedIndexRoute: typeof AdminAuthedIndexRoute
+  AdminAuthedExperienceExperienceIdRoute: typeof AdminAuthedExperienceExperienceIdRoute
+  AdminAuthedExperienceNewRoute: typeof AdminAuthedExperienceNewRoute
+  AdminAuthedProjectsProjectIdRoute: typeof AdminAuthedProjectsProjectIdRoute
+  AdminAuthedProjectsNewRoute: typeof AdminAuthedProjectsNewRoute
+  AdminAuthedSkillsSkillIdRoute: typeof AdminAuthedSkillsSkillIdRoute
+  AdminAuthedSkillsNewRoute: typeof AdminAuthedSkillsNewRoute
+  AdminAuthedExperienceIndexRoute: typeof AdminAuthedExperienceIndexRoute
+  AdminAuthedProjectsIndexRoute: typeof AdminAuthedProjectsIndexRoute
+  AdminAuthedSkillsIndexRoute: typeof AdminAuthedSkillsIndexRoute
+}
+
+const AdminAuthedRouteRouteChildren: AdminAuthedRouteRouteChildren = {
+  AdminAuthedLinksRoute: AdminAuthedLinksRoute,
+  AdminAuthedProfileRoute: AdminAuthedProfileRoute,
+  AdminAuthedIndexRoute: AdminAuthedIndexRoute,
+  AdminAuthedExperienceExperienceIdRoute:
+    AdminAuthedExperienceExperienceIdRoute,
+  AdminAuthedExperienceNewRoute: AdminAuthedExperienceNewRoute,
+  AdminAuthedProjectsProjectIdRoute: AdminAuthedProjectsProjectIdRoute,
+  AdminAuthedProjectsNewRoute: AdminAuthedProjectsNewRoute,
+  AdminAuthedSkillsSkillIdRoute: AdminAuthedSkillsSkillIdRoute,
+  AdminAuthedSkillsNewRoute: AdminAuthedSkillsNewRoute,
+  AdminAuthedExperienceIndexRoute: AdminAuthedExperienceIndexRoute,
+  AdminAuthedProjectsIndexRoute: AdminAuthedProjectsIndexRoute,
+  AdminAuthedSkillsIndexRoute: AdminAuthedSkillsIndexRoute,
+}
+
+const AdminAuthedRouteRouteWithChildren =
+  AdminAuthedRouteRoute._addFileChildren(AdminAuthedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  ResumesResume_idRoute: ResumesResume_idRoute,
-  ResumeIndexRoute: ResumeIndexRoute,
+  SiteRouteRoute: SiteRouteRouteWithChildren,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  AdminAuthedRouteRoute: AdminAuthedRouteRouteWithChildren,
+  AdminLoginRoute: AdminLoginRoute,
+  ApiHealthRoute: ApiHealthRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

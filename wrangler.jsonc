@@ -1,0 +1,18 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "me",
+    "compatibility_date": "2025-09-02",
+    "compatibility_flags": ["nodejs_compat"],
+    "keep_vars": true,
+    "main": "@tanstack/react-start/server-entry",
+    "send_email": [{ "name": "EMAIL" }],
+    "d1_databases": [
+        {
+            "binding": "DB",
+            "database_name": "me-db",
+            "database_id": "9c64a80e-3d18-4e73-967e-92f885756536",
+            "migrations_dir": "drizzle",
+            "migrations_pattern": "drizzle/*/migration.sql",
+        },
+    ],
+}

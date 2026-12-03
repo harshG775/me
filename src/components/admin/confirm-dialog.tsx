@@ -1,0 +1,42 @@
+import type { ReactNode } from "react";
+
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+} from "#/components/ui/alert-dialog";
+
+type ConfirmDialogProps = {
+    /** The element that opens the dialog, e.g. a delete button. */
+    trigger: ReactNode;
+    title: string;
+    description: string;
+    confirmLabel?: string;
+    onConfirm: () => unknown;
+};
+
+export function ConfirmDialog({ trigger, title, description, confirmLabel = "Delete", onConfirm }: ConfirmDialogProps) {
+    return (
+        <AlertDialog>
+            <AlertDialogTrigger render={trigger as React.ReactElement} />
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                    <AlertDialogTitle>{title}</AlertDialogTitle>
+                    <AlertDialogDescription>{description}</AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction variant="destructive" onClick={() => void onConfirm()}>
+                        {confirmLabel}
+                    </AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
+    );
+}
