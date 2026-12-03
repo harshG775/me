@@ -94,9 +94,9 @@ export function SiteFooter({ name, nav, footer }: Pick<SiteChrome, "name" | "nav
 
                         <Column index="03" title="More">
                             <li>
-                                <a href={footer.resumeUrl} download className={linkClass}>
+                                <SiteLink href={footer.resumeUrl} className={linkClass}>
                                     Resume
-                                </a>
+                                </SiteLink>
                             </li>
                             <li>
                                 <SiteLink href="/sitemap.xml" className={linkClass}>

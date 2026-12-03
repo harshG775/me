@@ -1,4 +1,7 @@
+import * as m from "motion/react-m";
 import type { ReactNode } from "react";
+
+import { revealProps } from "#/components/site/reveal";
 
 import { cn } from "cn";
 
@@ -24,7 +27,12 @@ export function Section({
     children: ReactNode;
 }) {
     return (
-        <section id={id} aria-labelledby={id ? `${id}-heading` : undefined} className="scroll-mt-20 py-12 sm:py-16">
+        <m.section
+            id={id}
+            aria-labelledby={id ? `${id}-heading` : undefined}
+            className="scroll-mt-20 py-12 sm:py-16"
+            {...revealProps}
+        >
             <div className="flex items-end justify-between gap-4">
                 <div>
                     {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
@@ -35,7 +43,7 @@ export function Section({
                 {action}
             </div>
             <div className="mt-8">{children}</div>
-        </section>
+        </m.section>
     );
 }
 

@@ -1,3 +1,4 @@
+import { RevealItem } from "#/components/site/reveal";
 import { SiteLink } from "#/components/site/site-link";
 import type { Project } from "#/lib/portfolio/types";
 
@@ -34,11 +35,11 @@ function RowContent({ project }: { project: Project }) {
 
 const rowClass = "group grid grid-cols-[2.25rem_1fr_auto] gap-x-4 py-6";
 
-export function ProjectRow({ project }: { project: Project }) {
+export function ProjectRow({ project, index = 0 }: { project: Project; index?: number }) {
     const target = projectTarget(project);
 
     return (
-        <li className="border-t">
+        <RevealItem className="border-t" index={index}>
             {target ? (
                 <SiteLink href={target} className={rowClass}>
                     <RowContent project={project} />
@@ -48,15 +49,15 @@ export function ProjectRow({ project }: { project: Project }) {
                     <RowContent project={project} />
                 </div>
             )}
-        </li>
+        </RevealItem>
     );
 }
 
 export function ProjectList({ projects }: { projects: Project[] }) {
     return (
         <ul className="border-b">
-            {projects.map((project) => (
-                <ProjectRow key={project.title} project={project} />
+            {projects.map((project, index) => (
+                <ProjectRow key={project.title} project={project} index={index} />
             ))}
         </ul>
     );

@@ -10,10 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SiteRouteRouteImport } from './routes/_site/route'
+import { Route as ResumeDotpdfRouteImport } from './routes/resume[.]pdf'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SiteAboutRouteImport } from './routes/_site/about'
+import { Route as SiteResumeRouteImport } from './routes/_site/resume'
 import { Route as AdminAuthedRouteRouteImport } from './routes/admin/_authed/route'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
@@ -22,6 +24,7 @@ import { Route as SiteProjectsSlugRouteImport } from './routes/_site/projects/$s
 import { Route as AdminAuthedIndexRouteImport } from './routes/admin/_authed/index'
 import { Route as AdminAuthedLinksRouteImport } from './routes/admin/_authed/links'
 import { Route as AdminAuthedProfileRouteImport } from './routes/admin/_authed/profile'
+import { Route as AdminAuthedResumeRouteImport } from './routes/admin/_authed/resume'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AdminAuthedExperienceIndexRouteImport } from './routes/admin/_authed/experience/index'
 import { Route as AdminAuthedExperienceExperienceIdRouteImport } from './routes/admin/_authed/experience/$experienceId'
@@ -35,6 +38,11 @@ import { Route as AdminAuthedSkillsNewRouteImport } from './routes/admin/_authed
 
 const SiteRouteRoute = SiteRouteRouteImport.update({
   id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResumeDotpdfRoute = ResumeDotpdfRouteImport.update({
+  id: '/resume.pdf',
+  path: '/resume.pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -55,6 +63,11 @@ const SiteIndexRoute = SiteIndexRouteImport.update({
 const SiteAboutRoute = SiteAboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => SiteRouteRoute,
+} as any)
+const SiteResumeRoute = SiteResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
   getParentRoute: () => SiteRouteRoute,
 } as any)
 const AdminAuthedRouteRoute = AdminAuthedRouteRouteImport.update({
@@ -95,6 +108,11 @@ const AdminAuthedLinksRoute = AdminAuthedLinksRouteImport.update({
 const AdminAuthedProfileRoute = AdminAuthedProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => AdminAuthedRouteRoute,
+} as any)
+const AdminAuthedResumeRoute = AdminAuthedResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
   getParentRoute: () => AdminAuthedRouteRoute,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
@@ -156,15 +174,18 @@ const AdminAuthedSkillsNewRoute = AdminAuthedSkillsNewRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
+  '/resume.pdf': typeof ResumeDotpdfRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AdminAuthedRouteRouteWithChildren
   '/about': typeof SiteAboutRoute
+  '/resume': typeof SiteResumeRoute
   '/admin/login': typeof AdminLoginRoute
   '/api/health': typeof ApiHealthRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/links': typeof AdminAuthedLinksRoute
   '/admin/profile': typeof AdminAuthedProfileRoute
+  '/admin/resume': typeof AdminAuthedResumeRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/projects/': typeof SiteProjectsIndexRoute
   '/admin/': typeof AdminAuthedIndexRoute
@@ -179,15 +200,18 @@ export interface FileRoutesByFullPath {
   '/admin/skills/': typeof AdminAuthedSkillsIndexRoute
 }
 export interface FileRoutesByTo {
+  '/resume.pdf': typeof ResumeDotpdfRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/about': typeof SiteAboutRoute
+  '/resume': typeof SiteResumeRoute
   '/admin/login': typeof AdminLoginRoute
   '/api/health': typeof ApiHealthRoute
   '/': typeof SiteIndexRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/links': typeof AdminAuthedLinksRoute
   '/admin/profile': typeof AdminAuthedProfileRoute
+  '/admin/resume': typeof AdminAuthedResumeRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/projects': typeof SiteProjectsIndexRoute
   '/admin': typeof AdminAuthedIndexRoute
@@ -204,16 +228,19 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_site': typeof SiteRouteRouteWithChildren
+  '/resume.pdf': typeof ResumeDotpdfRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/_authed': typeof AdminAuthedRouteRouteWithChildren
   '/_site/about': typeof SiteAboutRoute
+  '/_site/resume': typeof SiteResumeRoute
   '/admin/login': typeof AdminLoginRoute
   '/api/health': typeof ApiHealthRoute
   '/_site/': typeof SiteIndexRoute
   '/_site/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/_authed/links': typeof AdminAuthedLinksRoute
   '/admin/_authed/profile': typeof AdminAuthedProfileRoute
+  '/admin/_authed/resume': typeof AdminAuthedResumeRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/_site/projects/': typeof SiteProjectsIndexRoute
   '/admin/_authed/': typeof AdminAuthedIndexRoute
@@ -231,15 +258,18 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/resume.pdf'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/admin'
     | '/about'
+    | '/resume'
     | '/admin/login'
     | '/api/health'
     | '/projects/$slug'
     | '/admin/links'
     | '/admin/profile'
+    | '/admin/resume'
     | '/api/auth/$'
     | '/projects/'
     | '/admin/'
@@ -254,15 +284,18 @@ export interface FileRouteTypes {
     | '/admin/skills/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/resume.pdf'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/about'
+    | '/resume'
     | '/admin/login'
     | '/api/health'
     | '/'
     | '/projects/$slug'
     | '/admin/links'
     | '/admin/profile'
+    | '/admin/resume'
     | '/api/auth/$'
     | '/projects'
     | '/admin'
@@ -278,16 +311,19 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_site'
+    | '/resume.pdf'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/admin/_authed'
     | '/_site/about'
+    | '/_site/resume'
     | '/admin/login'
     | '/api/health'
     | '/_site/'
     | '/_site/projects/$slug'
     | '/admin/_authed/links'
     | '/admin/_authed/profile'
+    | '/admin/_authed/resume'
     | '/api/auth/$'
     | '/_site/projects/'
     | '/admin/_authed/'
@@ -304,6 +340,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   SiteRouteRoute: typeof SiteRouteRouteWithChildren
+  ResumeDotpdfRoute: typeof ResumeDotpdfRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AdminAuthedRouteRoute: typeof AdminAuthedRouteRouteWithChildren
@@ -319,6 +356,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof SiteRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resume.pdf': {
+      id: '/resume.pdf'
+      path: '/resume.pdf'
+      fullPath: '/resume.pdf'
+      preLoaderRoute: typeof ResumeDotpdfRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -347,6 +391,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof SiteAboutRouteImport
+      parentRoute: typeof SiteRouteRoute
+    }
+    '/_site/resume': {
+      id: '/_site/resume'
+      path: '/resume'
+      fullPath: '/resume'
+      preLoaderRoute: typeof SiteResumeRouteImport
       parentRoute: typeof SiteRouteRoute
     }
     '/admin/_authed': {
@@ -403,6 +454,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/admin/profile'
       preLoaderRoute: typeof AdminAuthedProfileRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/resume': {
+      id: '/admin/_authed/resume'
+      path: '/resume'
+      fullPath: '/admin/resume'
+      preLoaderRoute: typeof AdminAuthedResumeRouteImport
       parentRoute: typeof AdminAuthedRouteRoute
     }
     '/api/auth/$': {
@@ -480,6 +538,7 @@ declare module '@tanstack/react-router' {
 
 interface SiteRouteRouteChildren {
   SiteAboutRoute: typeof SiteAboutRoute
+  SiteResumeRoute: typeof SiteResumeRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
   SiteProjectsIndexRoute: typeof SiteProjectsIndexRoute
@@ -487,6 +546,7 @@ interface SiteRouteRouteChildren {
 
 const SiteRouteRouteChildren: SiteRouteRouteChildren = {
   SiteAboutRoute: SiteAboutRoute,
+  SiteResumeRoute: SiteResumeRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteProjectsSlugRoute: SiteProjectsSlugRoute,
   SiteProjectsIndexRoute: SiteProjectsIndexRoute,
@@ -499,6 +559,7 @@ const SiteRouteRouteWithChildren = SiteRouteRoute._addFileChildren(
 interface AdminAuthedRouteRouteChildren {
   AdminAuthedLinksRoute: typeof AdminAuthedLinksRoute
   AdminAuthedProfileRoute: typeof AdminAuthedProfileRoute
+  AdminAuthedResumeRoute: typeof AdminAuthedResumeRoute
   AdminAuthedIndexRoute: typeof AdminAuthedIndexRoute
   AdminAuthedExperienceExperienceIdRoute: typeof AdminAuthedExperienceExperienceIdRoute
   AdminAuthedExperienceNewRoute: typeof AdminAuthedExperienceNewRoute
@@ -514,6 +575,7 @@ interface AdminAuthedRouteRouteChildren {
 const AdminAuthedRouteRouteChildren: AdminAuthedRouteRouteChildren = {
   AdminAuthedLinksRoute: AdminAuthedLinksRoute,
   AdminAuthedProfileRoute: AdminAuthedProfileRoute,
+  AdminAuthedResumeRoute: AdminAuthedResumeRoute,
   AdminAuthedIndexRoute: AdminAuthedIndexRoute,
   AdminAuthedExperienceExperienceIdRoute:
     AdminAuthedExperienceExperienceIdRoute,
@@ -532,6 +594,7 @@ const AdminAuthedRouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   SiteRouteRoute: SiteRouteRouteWithChildren,
+  ResumeDotpdfRoute: ResumeDotpdfRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AdminAuthedRouteRoute: AdminAuthedRouteRouteWithChildren,
