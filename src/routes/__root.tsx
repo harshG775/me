@@ -11,7 +11,7 @@ import appCss from "../styles/global.css?url";
 
 import type { QueryClient } from "@tanstack/react-query";
 
-const defaultMode = "light";
+const defaultMode = "auto";
 
 interface MyRouterContext {
     queryClient: QueryClient;
