@@ -129,3 +129,20 @@ export const project = sqliteTable(
     },
     (table) => [index("project_sort_order_idx").on(table.sortOrder)],
 );
+
+export const RESUME_ID = "main";
+
+/**
+ * Exactly one row: the Typst source edited in the admin and the PDF it last compiled to. The PDF is base64 text
+ * (about 100 KB) so it needs no extra storage binding; the public site only ever serves these bytes, never compiles.
+ */
+export const resume = sqliteTable(
+    "resume",
+    {
+        id: text("id").primaryKey().default(RESUME_ID),
+        typstSource: text("typst_source").notNull(),
+        pdfBase64: text("pdf_base64"),
+        updatedAt: updatedAt(),
+    },
+    (table) => [check("resume_singleton", sql`${table.id} = 'main'`)],
+);

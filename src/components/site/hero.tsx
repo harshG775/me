@@ -80,7 +80,7 @@ export function Hero({ hero, intro }: { hero: HeroContent; intro?: string }) {
                 <IconLink label="Email" href={`mailto:${hero.email}`}>
                     <MailIcon />
                 </IconLink>
-                <IconLink label="Download resume" href={hero.resumeUrl} download>
+                <IconLink label="Resume" href={hero.resumeUrl}>
                     <ResumeIcon />
                 </IconLink>
             </div>

@@ -16,6 +16,7 @@ export const Route = createFileRoute("/sitemap.xml")({
                     "/",
                     "/projects",
                     "/about",
+                    "/resume",
                     ...projects.filter((project) => project.slug).map((project) => `/projects/${project.slug}`),
                 ];
 
