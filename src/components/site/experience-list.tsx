@@ -1,12 +1,14 @@
+import { RevealItem } from "#/components/site/reveal";
 import type { ExperienceItem } from "#/lib/portfolio/types";
 
 /** Roles as a quiet two-column list: dates on the left, role and highlights on the right. */
 export function ExperienceList({ items, showBullets = false }: { items: ExperienceItem[]; showBullets?: boolean }) {
     return (
         <ol className="border-b">
-            {items.map((item) => (
-                <li
+            {items.map((item, index) => (
+                <RevealItem
                     key={`${item.title}-${item.date}`}
+                    index={index}
                     className="grid gap-x-8 gap-y-1 border-t py-6 sm:grid-cols-[10rem_1fr]"
                 >
                     <p className="font-mono text-xs leading-6 text-muted-foreground">{item.date}</p>
@@ -31,7 +33,7 @@ export function ExperienceList({ items, showBullets = false }: { items: Experien
                             </ul>
                         )}
                     </div>
-                </li>
+                </RevealItem>
             ))}
         </ol>
     );

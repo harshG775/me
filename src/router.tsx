@@ -14,6 +14,8 @@ export function getRouter() {
         routeTree,
         context,
         scrollRestoration: true,
+        // Page changes jump straight to the top; only in-page hash links animate (see base.css).
+        scrollRestorationBehavior: "instant",
         defaultPreload: "intent",
         defaultNotFoundComponent: NotFound,
         defaultErrorComponent: ErrorFallback,

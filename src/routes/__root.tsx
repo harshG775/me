@@ -2,6 +2,7 @@ import { HeadContent, Scripts, createRootRouteWithContext } from "@tanstack/reac
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 
+import { MotionProvider } from "#/components/providers/motion-provider";
 import { getThemeInitScript, ThemeProvider } from "#/components/providers/theme-provider";
 import { TooltipProvider } from "#/components/ui/tooltip";
 
@@ -51,7 +52,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             </head>
             <body>
                 <ThemeProvider defaultMode={defaultMode}>
-                    <TooltipProvider>{children}</TooltipProvider>
+                    <MotionProvider>
+                        <TooltipProvider>{children}</TooltipProvider>
+                    </MotionProvider>
                 </ThemeProvider>
                 <TanStackDevtools
                     config={{
