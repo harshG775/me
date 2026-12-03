@@ -3,6 +3,7 @@ import { asc, eq } from "drizzle-orm";
 
 import { db } from "#/lib/db";
 import { PROFILE_ID, education, experience, navItem, profile, project, skill, socialLink } from "#/lib/db/schema";
+import { PROFILE_MISSING_MESSAGE } from "#/lib/portfolio/constants";
 
 import type {
     About,
@@ -23,7 +24,7 @@ const pad = (position: number) => String(position).padStart(2, "0");
 
 async function loadProfileRow() {
     const row = await db.select().from(profile).where(eq(profile.id, PROFILE_ID)).get();
-    if (!row) throw new Error("Profile is not set up. Run `pnpm db:seed`.");
+    if (!row) throw new Error(`${PROFILE_MISSING_MESSAGE}. Run \`pnpm db:seed\`.`);
     return row;
 }
 

@@ -5,3 +5,6 @@ export type SocialPlatform = (typeof SOCIAL_PLATFORMS)[number];
 
 export const PROJECT_CATEGORIES = ["Professional", "Personal", "Open source"] as const;
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+
+/** Thrown when the profile row is missing (database not seeded yet); the site shows a placeholder instead of an error. */
+export const PROFILE_MISSING_MESSAGE = "Profile is not set up";
