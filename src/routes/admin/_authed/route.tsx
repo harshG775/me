@@ -2,6 +2,7 @@ import { Link, Outlet, createFileRoute, redirect, useLocation, useNavigate } fro
 import {
     BriefcaseIcon,
     ExternalLinkIcon,
+    FileTextIcon,
     FolderIcon,
     LayoutDashboardIcon,
     LinkIcon,
@@ -44,6 +45,7 @@ const navItems = [
     { to: "/admin/projects", label: "Projects", icon: FolderIcon, exact: false },
     { to: "/admin/experience", label: "Experience", icon: BriefcaseIcon, exact: false },
     { to: "/admin/skills", label: "Skills", icon: WrenchIcon, exact: false },
+    { to: "/admin/resume", label: "Resume", icon: FileTextIcon, exact: false },
     { to: "/admin/links", label: "Links and navigation", icon: LinkIcon, exact: false },
 ] as const;
 
