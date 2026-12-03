@@ -24,14 +24,20 @@ const config = defineConfig({
         options: { typeAware: true, typeCheck: true },
     },
     resolve: { tsconfigPaths: true },
-    plugins: lazyPlugins(() => [
-        devtools(),
-        cloudflare({ viteEnvironment: { name: "ssr" } }),
-        tailwindcss(),
-        tanstackStart(),
-        viteReact(),
-        babel({ presets: [reactCompilerPreset()] }),
-    ]),
+    plugins: lazyPlugins(() =>
+        // The Cloudflare/TanStack Start plugins build a dev-server ssr environment and crash Vitest
+        // ("depsOptimizer is required in dev mode"), so only load them outside of tests.
+        process.env.VITEST
+            ? [viteReact()]
+            : [
+                  devtools(),
+                  cloudflare({ viteEnvironment: { name: "ssr" } }),
+                  tailwindcss(),
+                  tanstackStart(),
+                  viteReact(),
+                  babel({ presets: [reactCompilerPreset()] }),
+              ],
+    ),
 });
 
 export default config;
