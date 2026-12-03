@@ -18,25 +18,31 @@ export function Section({
     eyebrow,
     title,
     action,
+    centered = false,
     children,
 }: {
     id?: string;
     eyebrow?: string;
     title: string;
     action?: ReactNode;
+    /** Centres the heading and content, for closing call-to-action sections. */
+    centered?: boolean;
     children: ReactNode;
 }) {
     return (
         <m.section
             id={id}
             aria-labelledby={id ? `${id}-heading` : undefined}
-            className="scroll-mt-20 py-12 sm:py-16"
+            className={cn("scroll-mt-20 py-12 sm:py-16", centered && "text-center")}
             {...revealProps}
         >
-            <div className="flex items-end justify-between gap-4">
+            <div className={cn("flex items-end gap-4", centered ? "justify-center" : "justify-between")}>
                 <div>
                     {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-                    <h2 id={id ? `${id}-heading` : undefined} className="mt-1 font-heading text-3xl sm:text-4xl">
+                    <h2
+                        id={id ? `${id}-heading` : undefined}
+                        className="mt-1 font-heading text-3xl tracking-[0.02em] sm:text-4xl"
+                    >
                         {title}
                     </h2>
                 </div>

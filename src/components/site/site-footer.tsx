@@ -1,3 +1,4 @@
+import { useBackgroundEffect } from "#/components/providers/background-effect";
 import { type ThemeMode, useThemeMode } from "#/components/providers/theme-provider";
 import { Container } from "#/components/site/section";
 import { SiteLink } from "#/components/site/site-link";
@@ -49,8 +50,48 @@ function CropMarks() {
     );
 }
 
+/** A label followed by a row of text buttons, one of which is selected (the footer's display settings). */
+function OptionRow<T extends string>({
+    label,
+    value,
+    options,
+    onChange,
+}: {
+    label: string;
+    value: T;
+    options: { value: T; label: string }[];
+    onChange: (value: T) => void;
+}) {
+    const labelId = `option-${label.toLowerCase().replace(/s+/g, "-")}`;
+
+    return (
+        <li className="flex flex-wrap items-baseline gap-x-2 text-base text-muted-foreground">
+            <span id={labelId}>{label}</span>
+            <span role="group" aria-labelledby={labelId} className="flex flex-wrap items-baseline gap-x-1.5">
+                {options.map((option, position) => (
+                    <span key={option.value} className="flex items-baseline gap-x-1.5">
+                        {position > 0 && <span aria-hidden="true">&middot;</span>}
+                        <button
+                            type="button"
+                            aria-pressed={value === option.value}
+                            onClick={() => onChange(option.value)}
+                            className={cn(
+                                "whitespace-nowrap underline-offset-4 transition-colors hover:text-foreground",
+                                value === option.value && "text-foreground underline",
+                            )}
+                        >
+                            {option.label}
+                        </button>
+                    </span>
+                ))}
+            </span>
+        </li>
+    );
+}
+
 export function SiteFooter({ name, nav, footer }: Pick<SiteChrome, "name" | "nav" | "footer">) {
     const { mode, setMode } = useThemeMode();
+    const effect = useBackgroundEffect();
 
     return (
         // The page sets overflow-wrap:anywhere on <body>; the footer should wrap at spaces only.
@@ -106,31 +147,21 @@ export function SiteFooter({ name, nav, footer }: Pick<SiteChrome, "name" | "nav
                         </Column>
 
                         <Column index="04" title="Display">
-                            <li className="flex flex-wrap items-baseline gap-x-2 text-base text-muted-foreground">
-                                <span id="theme-label">Theme</span>
-                                <span
-                                    role="group"
-                                    aria-labelledby="theme-label"
-                                    className="flex flex-wrap items-baseline gap-x-1.5"
-                                >
-                                    {themeOptions.map((option, position) => (
-                                        <span key={option.mode} className="flex items-baseline gap-x-1.5">
-                                            {position > 0 && <span aria-hidden="true">&middot;</span>}
-                                            <button
-                                                type="button"
-                                                aria-pressed={mode === option.mode}
-                                                onClick={() => setMode(option.mode)}
-                                                className={cn(
-                                                    "whitespace-nowrap underline-offset-4 transition-colors hover:text-foreground",
-                                                    mode === option.mode && "text-foreground underline",
-                                                )}
-                                            >
-                                                {option.label}
-                                            </button>
-                                        </span>
-                                    ))}
-                                </span>
-                            </li>
+                            <OptionRow
+                                label="Theme"
+                                value={mode}
+                                options={themeOptions.map(({ mode: value, label }) => ({ value, label }))}
+                                onChange={setMode}
+                            />
+                            <OptionRow
+                                label="Background effect"
+                                value={effect.enabled ? "on" : "off"}
+                                options={[
+                                    { value: "off", label: "Off" },
+                                    { value: "on", label: "On" },
+                                ]}
+                                onChange={(value) => effect.setEnabled(value === "on")}
+                            />
                         </Column>
                     </div>
                 </div>

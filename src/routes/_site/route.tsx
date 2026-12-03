@@ -1,6 +1,7 @@
 import { Outlet, createFileRoute } from "@tanstack/react-router";
 
 import { ErrorFallback } from "#/components/error-fallback";
+import { PaperBackground } from "#/components/site/paper-background";
 import { SiteFooter } from "#/components/site/site-footer";
 import { SetupPending, isProfileMissing } from "#/components/site/setup-pending";
 import { SiteHeader } from "#/components/site/site-header";
@@ -27,6 +28,7 @@ function SiteLayout() {
 
     return (
         <div className="flex min-h-svh flex-col">
+            <PaperBackground />
             <SiteHeader name={name} logoUrl={logoUrl} nav={nav} />
             <div className="flex-1">
                 <Outlet />

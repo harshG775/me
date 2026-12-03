@@ -7,7 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "#/components/ui/tooltip
 import type { Hero as HeroContent } from "#/lib/portfolio/types";
 
 const iconButtonClass =
-    "flex size-10 items-center justify-center rounded-full border text-lg text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-foreground";
+    "flex size-10 items-center justify-center rounded-full text-lg text-muted-foreground transition-[color,background-color,translate] hover:-translate-y-0.5 hover:bg-primary/10 hover:text-foreground motion-reduce:transition-none";
 
 function IconLink({
     label,
@@ -36,13 +36,13 @@ function IconLink({
 
 export function Hero({ hero, intro }: { hero: HeroContent; intro?: string }) {
     return (
-        <Container className="pt-16 pb-6 sm:pt-24">
+        <Container className="pt-16 pb-6 text-center sm:pt-24">
             <img
                 src={hero.avatarUrl}
                 alt={hero.avatarAlt}
-                width={88}
-                height={88}
-                className="reveal size-[88px] rounded-full border bg-muted object-cover"
+                width={96}
+                height={96}
+                className="reveal mx-auto size-[96px] rounded-full bg-muted object-cover ring-1 ring-border ring-offset-4 ring-offset-background"
             />
             <h1
                 className="reveal mt-8 font-heading text-4xl leading-[1.1] sm:text-6xl"
@@ -55,20 +55,27 @@ export function Hero({ hero, intro }: { hero: HeroContent; intro?: string }) {
                 style={{ "--i": 2 } as React.CSSProperties}
             >
                 {hero.tagline.prefix} <em className="text-foreground">{hero.tagline.emphasis}</em> {hero.tagline.suffix}{" "}
+                <span aria-hidden="true" className="text-primary">
+                    &#10022;
+                </span>{" "}
                 <span className="whitespace-nowrap rounded-full border bg-primary/10 px-3 py-0.5 font-sans text-lg text-primary not-italic">
                     {hero.tagline.badge}
                 </span>
+                <span aria-hidden="true" className="caret ml-1 inline-block h-[1.1em] w-0.5 translate-y-1 bg-primary" />
             </p>
             <Eyebrow className="reveal mt-6">{hero.subtext}</Eyebrow>
             {intro && (
                 <p
-                    className="reveal mt-8 max-w-prose text-base leading-relaxed text-muted-foreground sm:text-lg"
+                    className="reveal mt-8 mx-auto max-w-prose text-base leading-relaxed text-muted-foreground sm:text-lg"
                     style={{ "--i": 3 } as React.CSSProperties}
                 >
                     {intro}
                 </p>
             )}
-            <div className="reveal mt-8 flex items-center gap-3" style={{ "--i": 4 } as React.CSSProperties}>
+            <div
+                className="reveal mt-8 flex items-center justify-center gap-2"
+                style={{ "--i": 4 } as React.CSSProperties}
+            >
                 {hero.socialLinks.map(({ platform, url }) => {
                     const { label, Icon } = socialMeta[platform];
                     return (
