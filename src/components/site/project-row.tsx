@@ -1,3 +1,5 @@
+import { cn } from "cn";
+
 import { RevealItem } from "#/components/site/reveal";
 import { SiteLink } from "#/components/site/site-link";
 import type { Project } from "#/lib/portfolio/types";
@@ -8,16 +10,24 @@ function projectTarget(project: Project) {
     return project.href ?? project.repoUrl;
 }
 
-function RowContent({ project }: { project: Project }) {
+function RowContent({ project, lead }: { project: Project; lead: boolean }) {
     return (
         <>
-            <span className="pt-1.5 font-mono text-xs text-muted-foreground">{project.index}</span>
+            <span className={cn("pt-1.5 font-mono text-xs text-muted-foreground", lead && "text-primary")}>
+                {project.index}
+            </span>
             <div className="min-w-0">
                 <p className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
                     {project.category}
                     {project.year ? ` / ${project.year}` : ""}
                 </p>
-                <h3 className="mt-1 font-heading text-2xl transition-colors group-hover:text-primary sm:text-[1.7rem]">
+                <h3
+                    className={cn(
+                        "mt-1 font-heading text-2xl transition-colors group-hover:text-primary sm:text-[1.7rem]",
+                        // The lead project is set larger, like the newest entry in a list of posts.
+                        lead && "sm:text-[2.1rem]",
+                    )}
+                >
                     {project.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
@@ -42,11 +52,11 @@ export function ProjectRow({ project, index = 0 }: { project: Project; index?: n
         <RevealItem className="border-t" index={index}>
             {target ? (
                 <SiteLink href={target} className={rowClass}>
-                    <RowContent project={project} />
+                    <RowContent project={project} lead={index === 0} />
                 </SiteLink>
             ) : (
                 <div className={rowClass}>
-                    <RowContent project={project} />
+                    <RowContent project={project} lead={index === 0} />
                 </div>
             )}
         </RevealItem>

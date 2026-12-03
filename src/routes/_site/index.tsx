@@ -74,8 +74,8 @@ function HomePage() {
                     <ExperienceList items={experience} />
                 </Section>
 
-                <Section id="contact" eyebrow="Contact" title={contact.heading}>
-                    <p className="max-w-prose text-base leading-relaxed text-muted-foreground sm:text-lg">
+                <Section id="contact" eyebrow="Contact" title={contact.heading} centered>
+                    <p className="mx-auto max-w-prose text-base leading-relaxed text-muted-foreground sm:text-lg">
                         {contact.body}
                     </p>
                     <a
@@ -84,18 +84,16 @@ function HomePage() {
                     >
                         {contact.email}
                     </a>
-                    <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                    <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
                         {contact.socialLinks.map(({ platform, url }) => (
-                            <li key={platform}>
-                                <SiteLink
-                                    href={url}
-                                    className="text-muted-foreground transition-colors hover:text-foreground"
-                                >
+                            <li key={platform} className="flex items-center gap-x-3">
+                                <SiteLink href={url} className="transition-colors hover:text-foreground">
                                     {socialMeta[platform].label} &#8599;
                                 </SiteLink>
+                                <span aria-hidden="true">&middot;</span>
                             </li>
                         ))}
-                        <li className="text-muted-foreground">{contact.location}</li>
+                        <li>{contact.location}</li>
                     </ul>
                 </Section>
             </Container>
