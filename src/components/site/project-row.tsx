@@ -95,7 +95,8 @@ function RailContent({ project, lead }: { project: Project; lead: boolean }) {
 
 /**
  * The home page's project list: a rail down the left with a numbered stop for each project, the newest first. The
- * rail is drawn in the accent colour and fades out towards the last one.
+ * rail is drawn in the accent colour and fades out towards the last one. It is static; the animated rail is for the
+ * experience timelines (see `rail.tsx`).
  */
 export function ProjectRail({ projects }: { projects: Project[] }) {
     return (
