@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { createContext, useContext, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 export type ThemeMode = "light" | "dark" | "auto";
 export type AppTheme = "light" | "dark";
@@ -114,9 +115,34 @@ export function ThemeProvider({ children, defaultMode = "auto" }: { children: Re
     }, []);
 
     function setMode(nextMode: ThemeMode) {
-        setModeState(nextMode);
-        setAppTheme(applyThemeMode(nextMode));
-        window.localStorage.setItem(STORAGE_KEY, nextMode);
+        const commit = () => {
+            // Flushed so the selector and the colours change inside the same view transition frame.
+            flushSync(() => {
+                setModeState(nextMode);
+                setAppTheme(applyThemeMode(nextMode));
+            });
+            window.localStorage.setItem(STORAGE_KEY, nextMode);
+        };
+
+        const root = document.documentElement;
+        const changesColours = resolveAppTheme(nextMode) !== (root.classList.contains("dark") ? "dark" : "light");
+        const animate =
+            changesColours &&
+            "startViewTransition" in document &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (!animate) {
+            commit();
+            return;
+        }
+
+        // The wipe itself is CSS (see "Theme change" in base.css); this attribute switches it on for this change only.
+        root.dataset.vtRoot = "";
+        const clear = () => {
+            delete root.dataset.vtRoot;
+        };
+        // `finished` rejects if the browser skips the transition; the change itself has still been applied.
+        document.startViewTransition(commit).finished.then(clear, clear);
     }
 
     return <ThemeContext.Provider value={{ mode, appTheme, setMode }}>{children}</ThemeContext.Provider>;

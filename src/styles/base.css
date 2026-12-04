@@ -155,9 +155,12 @@
 @layer base {
     * {
         @apply border-border outline-ring/50;
+        /* Slim scrollbars with no track, so the page shows through; the thumb follows the text colour. */
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in oklab, var(--foreground) 30%, transparent) transparent;
     }
     html {
-        @apply scrollbar-thin font-sans;
+        @apply font-sans;
     }
     body {
         @apply m-0 wrap-anywhere antialiased selection:bg-primary selection:text-primary-foreground bg-background text-foreground;
@@ -196,6 +199,41 @@
     --tw-prose-pre-bg: var(--muted);
     --tw-prose-th-borders: var(--border);
     --tw-prose-td-borders: var(--border);
+}
+
+/*
+ * Theme change, as a wipe like innei.in's: the browser snapshots the old and new theme, the old one stays put and the
+ * new one is revealed over it. Going dark it is pulled down from the top edge; going light it rises from the bottom.
+ * theme-provider.tsx sets data-vt-root only while a change is animating, so page navigation is unaffected.
+ */
+@keyframes theme-wipe-down {
+    from {
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    }
+    to {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+}
+
+@keyframes theme-wipe-up {
+    from {
+        clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+    }
+    to {
+        clip-path: polygon(0 100%, 100% 100%, 100% 0, 0 0);
+    }
+}
+
+html[data-vt-root]::view-transition-old(root) {
+    animation: none;
+}
+
+html.dark[data-vt-root]::view-transition-new(root) {
+    animation: theme-wipe-down 0.8s ease-in-out;
+}
+
+html:not(.dark)[data-vt-root]::view-transition-new(root) {
+    animation: theme-wipe-up 0.8s ease-in-out;
 }
 
 /* Gentle entrance for page sections; stagger with style="--i: n". */
