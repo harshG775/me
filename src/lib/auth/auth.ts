@@ -14,8 +14,21 @@ function isAdminEmail(email: string) {
     return Boolean(adminEmail) && email.trim().toLowerCase() === adminEmail;
 }
 
+/**
+ * Hosts the site may be served from. Better Auth works out the base URL from each request's Host header and only
+ * accepts hosts on this list, so both the bare and www domains (and workers.dev preview URLs) sign in without any
+ * per-environment URL setting. Every entry here is also trusted as an origin, which is what stops "Invalid origin".
+ */
+const ALLOWED_HOSTS = [
+    "harshgaur.in",
+    "www.harshgaur.in",
+    "*.hgaur491.workers.dev",
+    // Local development.
+    "localhost:*",
+];
+
 export const auth = betterAuth({
-    baseURL: env.BETTER_AUTH_URL,
+    baseURL: { allowedHosts: ALLOWED_HOSTS },
     secret: env.BETTER_AUTH_SECRET,
     database: drizzleAdapter(db, { provider: "sqlite", schema }),
     advanced: {
