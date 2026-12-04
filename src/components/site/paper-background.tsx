@@ -27,7 +27,7 @@ function readPalette() {
 /** Edge of the repeating noise tile, in CSS pixels. Random noise has no pattern, so the repeat is invisible. */
 const GRAIN_TILE = 256;
 /** Strongest speck of grain, as a share of full opacity. Keep it low: this is texture, not decoration. */
-const GRAIN_STRENGTH = 0.09;
+const GRAIN_STRENGTH = 0.035;
 
 /** One tile of random noise as a PNG blob: dark specks on light paper, light specks on dark paper. */
 function grainTile(pixels: number, dark: boolean): Promise<Blob | null> {

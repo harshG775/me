@@ -72,7 +72,7 @@ function useScrollFade(ref: React.RefObject<HTMLElement | null>) {
 }
 
 const navLinkClass =
-    "relative py-2 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform data-[status=active]:after:scale-x-100 motion-reduce:after:transition-none";
+    "relative py-2 text-sm whitespace-nowrap text-foreground/70 transition-colors hover:text-foreground data-[status=active]:text-foreground after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform data-[status=active]:after:scale-x-100 motion-reduce:after:transition-none";
 
 function NavLinks({ nav }: Pick<SiteChrome, "nav">) {
     return (
@@ -98,7 +98,7 @@ export function SiteHeader({ name, logoUrl, nav }: Pick<SiteChrome, "name" | "lo
     return (
         <>
             <header ref={headerRef} className="sticky top-0 z-40 pt-3">
-                <Container size="wide" className="flex h-12 items-center justify-between gap-3 sm:gap-6">
+                <Container size="nav" className="flex h-12 items-center justify-between gap-3 sm:gap-6">
                     <Link to="/" aria-label={`${name}, home`} className="flex shrink-0 items-center gap-2.5">
                         <img src={logoUrl} alt="" width={32} height={32} className="size-8 rounded-full" />
                         <span className="font-heading text-lg tracking-[0.02em] whitespace-nowrap max-[350px]:sr-only sm:text-xl">

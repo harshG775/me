@@ -36,7 +36,7 @@ function IconLink({
 
 export function Hero({ hero, intro }: { hero: HeroContent; intro?: string }) {
     return (
-        <Container className="pt-16 pb-6 text-center sm:pt-24">
+        <Container size="hero" className="pt-16 pb-6 text-center sm:pt-24">
             <img
                 src={hero.avatarUrl}
                 alt={hero.avatarAlt}
@@ -44,23 +44,26 @@ export function Hero({ hero, intro }: { hero: HeroContent; intro?: string }) {
                 height={96}
                 className="reveal mx-auto size-[96px] rounded-full bg-muted object-cover ring-1 ring-border ring-offset-4 ring-offset-background"
             />
+            {/* Both lines are one size, set in light sans like the reference; the serif stays for the emphasis. */}
             <h1
-                className="reveal mt-8 font-heading text-4xl leading-[1.1] sm:text-6xl"
+                className="reveal mt-8 font-sans text-3xl leading-[1.25] font-light tracking-tight sm:text-4xl"
                 style={{ "--i": 1 } as React.CSSProperties}
             >
-                Hi, I&rsquo;m <span className="text-primary dark:text-sidebar-primary">{hero.name}</span>.
+                Hi, I&rsquo;m <span className="font-medium text-primary dark:text-sidebar-primary">{hero.name}</span>.
             </h1>
             <p
-                className="reveal mt-3 font-heading text-2xl leading-snug text-muted-foreground sm:text-3xl"
+                className="reveal mt-2 font-sans text-3xl leading-[1.5] font-light tracking-tight text-foreground/85 sm:text-4xl"
                 style={{ "--i": 2 } as React.CSSProperties}
             >
-                {hero.tagline.prefix} <em className="text-foreground">{hero.tagline.emphasis}</em> {hero.tagline.suffix}{" "}
+                {hero.tagline.prefix}{" "}
+                <em className="font-heading font-medium text-foreground">{hero.tagline.emphasis}</em>{" "}
+                {hero.tagline.suffix}{" "}
                 {/* Kept as one unit so the star, badge and cursor wrap together on narrow screens. */}
                 <span className="whitespace-nowrap">
                     <span aria-hidden="true" className="text-primary dark:text-sidebar-primary">
                         &#10022;
                     </span>{" "}
-                    <span className="rounded-full border bg-primary/10 px-3 py-0.5 font-sans text-lg text-primary not-italic dark:text-sidebar-primary">
+                    <span className="rounded-full border border-primary/25 px-4 py-1 align-middle font-mono text-[0.6em] tracking-normal text-primary not-italic dark:border-sidebar-primary/30 dark:text-sidebar-primary">
                         {hero.tagline.badge}
                     </span>
                     <span
@@ -69,10 +72,10 @@ export function Hero({ hero, intro }: { hero: HeroContent; intro?: string }) {
                     />
                 </span>
             </p>
-            <Eyebrow className="reveal mt-6">{hero.subtext}</Eyebrow>
+            <Eyebrow className="reveal mt-6 text-xs tracking-[0.12em] uppercase">{hero.subtext}</Eyebrow>
             {intro && (
                 <p
-                    className="reveal mt-8 mx-auto max-w-prose text-base leading-relaxed text-muted-foreground sm:text-lg"
+                    className="reveal mt-8 mx-auto max-w-prose font-heading text-lg leading-relaxed text-muted-foreground italic sm:text-xl"
                     style={{ "--i": 3 } as React.CSSProperties}
                 >
                     {intro}

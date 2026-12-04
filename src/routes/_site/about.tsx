@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ExperienceList } from "#/components/site/experience-list";
-import { Container, Section } from "#/components/site/section";
+import { Container, PageTag, Section } from "#/components/site/section";
 import { SiteLink } from "#/components/site/site-link";
 import { getAboutPage } from "#/lib/portfolio/portfolio.functions";
 
@@ -17,7 +17,11 @@ function AboutPage() {
     return (
         <main>
             <Container className="pt-16 pb-6 sm:pt-24">
-                <h1 className="reveal font-heading text-4xl sm:text-6xl" style={{ "--i": 1 } as React.CSSProperties}>
+                <PageTag className="reveal">About</PageTag>
+                <h1
+                    className="reveal mt-2 font-sans text-3xl font-medium tracking-tight sm:text-4xl"
+                    style={{ "--i": 1 } as React.CSSProperties}
+                >
                     A bit about me
                 </h1>
                 <div
