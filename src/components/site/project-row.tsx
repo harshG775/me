@@ -13,17 +13,14 @@ function projectTarget(project: Project) {
 function RowContent({ project, lead }: { project: Project; lead: boolean }) {
     return (
         <>
-            <span className={cn("pt-1.5 font-mono text-xs text-muted-foreground", lead && "text-primary")}>
-                {project.index}
-            </span>
             <div className="min-w-0">
-                <p className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
+                <p className="text-sm text-muted-foreground">
                     {project.category}
                     {project.year ? ` / ${project.year}` : ""}
                 </p>
                 <h3
                     className={cn(
-                        "mt-1 font-heading text-2xl transition-colors group-hover:text-primary sm:text-[1.7rem]",
+                        "mt-1.5 font-heading text-2xl transition-colors group-hover:text-primary sm:text-[1.7rem]",
                         // The lead project is set larger, like the newest entry in a list of posts.
                         lead && "sm:text-[2.1rem]",
                     )}
@@ -35,7 +32,7 @@ function RowContent({ project, lead }: { project: Project; lead: boolean }) {
             </div>
             <span
                 aria-hidden="true"
-                className="pt-1.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+                className="pt-5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
             >
                 &rarr;
             </span>
@@ -43,7 +40,7 @@ function RowContent({ project, lead }: { project: Project; lead: boolean }) {
     );
 }
 
-const rowClass = "group grid grid-cols-[2.25rem_1fr_auto] gap-x-4 py-6";
+const rowClass = "group grid grid-cols-[1fr_auto] gap-x-4 py-6";
 
 export function ProjectRow({ project, index = 0 }: { project: Project; index?: number }) {
     const target = projectTarget(project);

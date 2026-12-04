@@ -11,12 +11,12 @@ export function ExperienceList({ items, showBullets = false }: { items: Experien
                     index={index}
                     className="grid gap-x-8 gap-y-1 border-t py-6 sm:grid-cols-[10rem_1fr]"
                 >
-                    <p className="font-mono text-xs leading-6 text-muted-foreground">{item.date}</p>
+                    <p className="text-sm leading-7 text-muted-foreground tabular-nums">{item.date}</p>
                     <div>
                         <h3 className="font-heading text-xl">
                             {item.title}
                             {item.isCurrent && (
-                                <span className="ml-2 rounded-full border px-2 py-0.5 align-middle font-sans text-[10px] font-medium tracking-wider text-primary uppercase">
+                                <span className="ml-2 rounded-full border px-2 py-0.5 align-middle font-sans text-xs font-medium text-primary dark:text-sidebar-primary">
                                     Now
                                 </span>
                             )}

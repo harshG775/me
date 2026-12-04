@@ -48,20 +48,26 @@ export function Hero({ hero, intro }: { hero: HeroContent; intro?: string }) {
                 className="reveal mt-8 font-heading text-4xl leading-[1.1] sm:text-6xl"
                 style={{ "--i": 1 } as React.CSSProperties}
             >
-                Hi, I&rsquo;m <span className="text-primary">{hero.name}</span>.
+                Hi, I&rsquo;m <span className="text-primary dark:text-sidebar-primary">{hero.name}</span>.
             </h1>
             <p
                 className="reveal mt-3 font-heading text-2xl leading-snug text-muted-foreground sm:text-3xl"
                 style={{ "--i": 2 } as React.CSSProperties}
             >
                 {hero.tagline.prefix} <em className="text-foreground">{hero.tagline.emphasis}</em> {hero.tagline.suffix}{" "}
-                <span aria-hidden="true" className="text-primary">
-                    &#10022;
-                </span>{" "}
-                <span className="whitespace-nowrap rounded-full border bg-primary/10 px-3 py-0.5 font-sans text-lg text-primary not-italic">
-                    {hero.tagline.badge}
+                {/* Kept as one unit so the star, badge and cursor wrap together on narrow screens. */}
+                <span className="whitespace-nowrap">
+                    <span aria-hidden="true" className="text-primary dark:text-sidebar-primary">
+                        &#10022;
+                    </span>{" "}
+                    <span className="rounded-full border bg-primary/10 px-3 py-0.5 font-sans text-lg text-primary not-italic dark:text-sidebar-primary">
+                        {hero.tagline.badge}
+                    </span>
+                    <span
+                        aria-hidden="true"
+                        className="caret ml-1.5 inline-block h-[0.9em] w-0.5 translate-y-0.5 bg-primary dark:bg-sidebar-primary"
+                    />
                 </span>
-                <span aria-hidden="true" className="caret ml-1 inline-block h-[1.1em] w-0.5 translate-y-1 bg-primary" />
             </p>
             <Eyebrow className="reveal mt-6">{hero.subtext}</Eyebrow>
             {intro && (

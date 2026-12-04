@@ -5,14 +5,12 @@ import { revealProps } from "#/components/site/reveal";
 
 import { cn } from "cn";
 
-/** Small monospace label used above headings and for metadata. */
+/** Quiet supporting line used for metadata and short lead-ins. */
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-    return (
-        <p className={cn("font-mono text-xs tracking-wider text-muted-foreground uppercase", className)}>{children}</p>
-    );
+    return <p className={cn("text-sm text-muted-foreground", className)}>{children}</p>;
 }
 
-/** A page section: a monospace eyebrow, a serif heading and the content, in the site column. */
+/** A page section: a serif heading and the content, in the site column. */
 export function Section({
     id,
     eyebrow,

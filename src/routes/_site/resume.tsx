@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DownloadIcon, ExternalLinkIcon } from "lucide-react";
 
-import { Container, Eyebrow } from "#/components/site/section";
+import { Container } from "#/components/site/section";
 import { SiteLink } from "#/components/site/site-link";
 import { Button } from "#/components/ui/button";
 import { getResumeStatus } from "#/lib/portfolio/portfolio.functions";
@@ -18,7 +18,6 @@ function ResumePage() {
     return (
         <main>
             <Container className="pt-16 pb-16 sm:pt-24">
-                <Eyebrow className="reveal">Resume</Eyebrow>
                 {published ? <PublishedResume version={published.updatedAt} /> : <NotPublished />}
             </Container>
         </main>
@@ -60,7 +59,7 @@ function PublishedResume({ version }: { version: number }) {
                 data={`${pdfUrl}#toolbar=0&navpanes=0&view=FitH`}
                 type="application/pdf"
                 aria-label="Resume"
-                className="reveal mt-8 block aspect-[1/1.414] w-full rounded-md bg-white shadow-lg ring-1 ring-border"
+                className="reveal mt-8 hidden aspect-[1/1.414] md:block w-full rounded-md bg-white shadow-lg ring-1 ring-border"
                 style={{ "--i": 2 } as React.CSSProperties}
             >
                 {/* Mobile browsers can't embed PDFs, so they get a plain link. */}

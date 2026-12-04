@@ -25,7 +25,7 @@ export function SetupPending() {
     return (
         <main className="grid min-h-svh place-items-center p-6 text-center">
             <div className="space-y-4">
-                <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">Coming soon</p>
+                <p className="text-sm text-muted-foreground">Coming soon</p>
                 <h1 className="font-serif text-3xl font-semibold">This site is being set up</h1>
                 <p className="text-muted-foreground">Check back shortly.</p>
                 <Link

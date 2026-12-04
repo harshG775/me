@@ -161,6 +161,9 @@
     }
     body {
         @apply m-0 wrap-anywhere antialiased selection:bg-primary selection:text-primary-foreground bg-background text-foreground;
+        /* Film grain on the public site, set by paper-background.tsx. The body background fills the whole screen. */
+        background-image: var(--grain-image, none);
+        background-size: var(--grain-size, 256px);
     }
 }
 
