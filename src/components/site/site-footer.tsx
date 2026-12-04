@@ -13,7 +13,7 @@ const themeOptions: { mode: ThemeMode; label: string }[] = [
 ];
 
 const linkClass =
-    "text-base text-foreground/85 underline-offset-4 transition-colors hover:text-foreground hover:underline";
+    "text-sm text-foreground/85 underline-offset-4 transition-colors hover:text-foreground hover:underline";
 
 /** The small raised arrow that marks links leaving the site. */
 const External = () => (
@@ -25,7 +25,7 @@ const External = () => (
 function Column({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
     return (
         <div className={cn("space-y-3", className)}>
-            <p className="text-sm text-muted-foreground">{title}</p>
+            <p className="text-xs text-muted-foreground">{title}</p>
             <ul className="space-y-2.5">{children}</ul>
         </div>
     );
@@ -63,11 +63,15 @@ function OptionRow<T extends string>({
     const labelId = `option-${label.toLowerCase().replace(/\s+/g, "-")}`;
 
     return (
-        <li className="space-y-1 text-base text-muted-foreground">
+        <li className="space-y-1.5 text-muted-foreground">
             <span id={labelId} className="block text-sm">
                 {label}
             </span>
-            <span role="group" aria-labelledby={labelId} className="flex flex-wrap gap-x-4 gap-y-1">
+            <span
+                role="group"
+                aria-labelledby={labelId}
+                className="inline-flex rounded-full border bg-background/50 p-0.5"
+            >
                 {options.map((option) => (
                     <button
                         key={option.value}
@@ -75,8 +79,8 @@ function OptionRow<T extends string>({
                         aria-pressed={value === option.value}
                         onClick={() => onChange(option.value)}
                         className={cn(
-                            "whitespace-nowrap underline-offset-4 transition-colors hover:text-foreground",
-                            value === option.value && "text-foreground underline",
+                            "rounded-full px-2.5 py-0.5 text-sm whitespace-nowrap transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60",
+                            value === option.value && "bg-foreground/10 text-foreground",
                         )}
                     >
                         {option.label}
@@ -95,12 +99,12 @@ export function SiteFooter({ name, nav, footer }: Pick<SiteChrome, "name" | "nav
         // The page sets overflow-wrap:anywhere on <body>; the footer should wrap at spaces only.
         <footer className="wrap-normal mt-24 pt-16 pb-10">
             <Container size="wide">
-                <div className="relative bg-card px-6 py-8 text-card-foreground sm:px-12 sm:py-12">
+                <div className="relative bg-card/75 px-6 py-8 text-card-foreground ring-1 ring-border/60 sm:px-12 sm:py-12">
                     <CropMarks />
 
                     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                        <p className="font-heading text-[1.9rem] leading-none font-semibold">{name}</p>
-                        <p className="font-heading text-base text-muted-foreground italic">{footer.tagline}</p>
+                        <p className="font-heading text-2xl leading-none font-semibold">{name}</p>
+                        <p className="font-heading text-sm text-muted-foreground italic">{footer.tagline}</p>
                     </div>
 
                     <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-8 border-t pt-8 lg:grid-cols-4">
@@ -164,7 +168,7 @@ export function SiteFooter({ name, nav, footer }: Pick<SiteChrome, "name" | "nav
                     </div>
                 </div>
 
-                <p className="mt-6 text-sm text-muted-foreground">
+                <p className="mt-6 text-xs text-muted-foreground">
                     &copy; {new Date().getFullYear()} {name}. Built with TanStack Start on Cloudflare.
                 </p>
             </Container>
