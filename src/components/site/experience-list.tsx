@@ -24,7 +24,7 @@ export function ExperienceList({ items, showBullets = false }: { items: Experien
         <div ref={listRef} className="relative [--rail:0.625rem] sm:[--rail:12.875rem]">
             <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-3.5 bottom-0 left-[var(--rail)] w-0.5 -translate-x-1/2 rounded-full bg-foreground/15 mask-[linear-gradient(to_bottom,black_calc(100%-2rem),transparent)]"
+                className="pointer-events-none absolute top-3.5 bottom-0 left-(--rail) w-0.5 -translate-x-1/2 rounded-full bg-foreground/15 mask-[linear-gradient(to_bottom,black_calc(100%-2rem),transparent)]"
             >
                 <m.div
                     className="size-full origin-top bg-primary dark:bg-sidebar-primary"
