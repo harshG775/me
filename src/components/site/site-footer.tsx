@@ -13,7 +13,7 @@ const themeOptions: { mode: ThemeMode; label: string }[] = [
 ];
 
 const linkClass =
-    "text-base text-foreground/85 underline-offset-4 transition-colors hover:text-foreground hover:underline";
+    "text-sm text-foreground/85 underline-offset-4 transition-colors hover:text-foreground hover:underline";
 
 /** The small raised arrow that marks links leaving the site. */
 const External = () => (
@@ -22,12 +22,10 @@ const External = () => (
     </span>
 );
 
-function Column({ index, title, children }: { index: string; title: string; children: React.ReactNode }) {
+function Column({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
     return (
-        <div className="space-y-3">
-            <p className="font-mono text-[11px] text-muted-foreground">
-                {index} {title}
-            </p>
+        <div className={cn("space-y-3", className)}>
+            <p className="text-xs text-muted-foreground">{title}</p>
             <ul className="space-y-2.5">{children}</ul>
         </div>
     );
@@ -62,27 +60,31 @@ function OptionRow<T extends string>({
     options: { value: T; label: string }[];
     onChange: (value: T) => void;
 }) {
-    const labelId = `option-${label.toLowerCase().replace(/s+/g, "-")}`;
+    const labelId = `option-${label.toLowerCase().replace(/\s+/g, "-")}`;
 
     return (
-        <li className="flex flex-wrap items-baseline gap-x-2 text-base text-muted-foreground">
-            <span id={labelId}>{label}</span>
-            <span role="group" aria-labelledby={labelId} className="flex flex-wrap items-baseline gap-x-1.5">
-                {options.map((option, position) => (
-                    <span key={option.value} className="flex items-baseline gap-x-1.5">
-                        {position > 0 && <span aria-hidden="true">&middot;</span>}
-                        <button
-                            type="button"
-                            aria-pressed={value === option.value}
-                            onClick={() => onChange(option.value)}
-                            className={cn(
-                                "whitespace-nowrap underline-offset-4 transition-colors hover:text-foreground",
-                                value === option.value && "text-foreground underline",
-                            )}
-                        >
-                            {option.label}
-                        </button>
-                    </span>
+        <li className="space-y-1.5 text-muted-foreground">
+            <span id={labelId} className="block text-sm">
+                {label}
+            </span>
+            <span
+                role="group"
+                aria-labelledby={labelId}
+                className="inline-flex rounded-full border bg-background/50 p-0.5"
+            >
+                {options.map((option) => (
+                    <button
+                        key={option.value}
+                        type="button"
+                        aria-pressed={value === option.value}
+                        onClick={() => onChange(option.value)}
+                        className={cn(
+                            "rounded-full px-2.5 py-0.5 text-sm whitespace-nowrap transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60",
+                            value === option.value && "bg-foreground/10 text-foreground",
+                        )}
+                    >
+                        {option.label}
+                    </button>
                 ))}
             </span>
         </li>
@@ -97,16 +99,16 @@ export function SiteFooter({ name, nav, footer }: Pick<SiteChrome, "name" | "nav
         // The page sets overflow-wrap:anywhere on <body>; the footer should wrap at spaces only.
         <footer className="wrap-normal mt-24 pt-16 pb-10">
             <Container size="wide">
-                <div className="relative bg-card px-6 py-8 text-card-foreground sm:px-12 sm:py-12">
+                <div className="relative bg-card/75 px-6 py-8 text-card-foreground ring-1 ring-border/60 sm:px-12 sm:py-12">
                     <CropMarks />
 
                     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                        <p className="font-heading text-[1.9rem] leading-none font-semibold">{name}</p>
-                        <p className="font-heading text-base text-muted-foreground italic">{footer.tagline}</p>
+                        <p className="font-heading text-2xl leading-none font-semibold">{name}</p>
+                        <p className="font-heading text-sm text-muted-foreground italic">{footer.tagline}</p>
                     </div>
 
-                    <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-8 border-t pt-8 sm:grid-cols-4">
-                        <Column index="01" title="Pages">
+                    <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-8 border-t pt-8 lg:grid-cols-4">
+                        <Column title="Pages">
                             {nav.map((item) => (
                                 <li key={item.href}>
                                     <SiteLink href={item.href} className={linkClass}>
@@ -116,7 +118,7 @@ export function SiteFooter({ name, nav, footer }: Pick<SiteChrome, "name" | "nav
                             ))}
                         </Column>
 
-                        <Column index="02" title="Contact">
+                        <Column title="Contact">
                             <li>
                                 <a href={`mailto:${footer.email}`} className={linkClass}>
                                     Send email
@@ -133,7 +135,7 @@ export function SiteFooter({ name, nav, footer }: Pick<SiteChrome, "name" | "nav
                             ))}
                         </Column>
 
-                        <Column index="03" title="More">
+                        <Column title="More">
                             <li>
                                 <SiteLink href={footer.resumeUrl} className={linkClass}>
                                     Resume
@@ -146,7 +148,7 @@ export function SiteFooter({ name, nav, footer }: Pick<SiteChrome, "name" | "nav
                             </li>
                         </Column>
 
-                        <Column index="04" title="Display">
+                        <Column title="Display" className="max-sm:col-span-2">
                             <OptionRow
                                 label="Theme"
                                 value={mode}
@@ -166,8 +168,8 @@ export function SiteFooter({ name, nav, footer }: Pick<SiteChrome, "name" | "nav
                     </div>
                 </div>
 
-                <p className="mt-6 font-mono text-[11px] tracking-wider text-muted-foreground uppercase">
-                    &copy; {new Date().getFullYear()} {name} &mdash; TanStack Start on Cloudflare
+                <p className="mt-6 text-xs text-muted-foreground">
+                    &copy; {new Date().getFullYear()} {name}. Built with TanStack Start on Cloudflare.
                 </p>
             </Container>
         </footer>

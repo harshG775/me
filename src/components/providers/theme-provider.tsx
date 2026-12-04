@@ -73,12 +73,18 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children, defaultMode = "auto" }: { children: ReactNode; defaultMode?: ThemeMode }) {
-    const [mode, setModeState] = useState<ThemeMode>(() =>
-        typeof window === "undefined" ? defaultMode : initTheme(defaultMode),
-    );
-    const [appTheme, setAppTheme] = useState<AppTheme>(() =>
-        typeof window === "undefined" ? (defaultMode === "auto" ? "light" : defaultMode) : resolveAppTheme(mode),
-    );
+    // Start from the same values the server rendered, then read the visitor's saved choice once mounted. Reading
+    // localStorage during the first render made the client disagree with the server HTML, and React doesn't repair
+    // attributes after hydration, so the footer's theme selector kept showing "System". The page's own colours are
+    // already correct before this runs, thanks to the init script in the document head.
+    const [mode, setModeState] = useState<ThemeMode>(defaultMode);
+    const [appTheme, setAppTheme] = useState<AppTheme>(defaultMode === "auto" ? "light" : defaultMode);
+
+    useEffect(() => {
+        const saved = initTheme(defaultMode);
+        setModeState(saved);
+        setAppTheme(resolveAppTheme(saved));
+    }, [defaultMode]);
 
     // Re-resolve when the OS theme changes while mode === "auto".
     useEffect(() => {

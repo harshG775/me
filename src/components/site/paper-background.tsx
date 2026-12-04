@@ -24,44 +24,78 @@ function readPalette() {
     };
 }
 
-type Palette = ReturnType<typeof readPalette>;
-
-/** Edge of the repeating noise tile, in device pixels. Random noise has no pattern, so the repeat is invisible. */
+/** Edge of the repeating noise tile, in CSS pixels. Random noise has no pattern, so the repeat is invisible. */
 const GRAIN_TILE = 256;
 /** Strongest speck of grain, as a share of full opacity. Keep it low: this is texture, not decoration. */
 const GRAIN_STRENGTH = 0.09;
 
-/** A fine film-grain backdrop: one small tile of random noise, repeated over the whole screen. */
-function drawGrain(canvas: HTMLCanvasElement, width: number, height: number, dpr: number, palette: Palette) {
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
+/** One tile of random noise as a PNG blob: dark specks on light paper, light specks on dark paper. */
+function grainTile(pixels: number, dark: boolean): Promise<Blob | null> {
     const tile = document.createElement("canvas");
-    tile.width = GRAIN_TILE;
-    tile.height = GRAIN_TILE;
-    const tileCtx = tile.getContext("2d");
-    if (!tileCtx) return;
+    tile.width = pixels;
+    tile.height = pixels;
+    const ctx = tile.getContext("2d");
+    if (!ctx) return Promise.resolve(null);
 
     const random = seeded(7);
-    const image = tileCtx.createImageData(GRAIN_TILE, GRAIN_TILE);
-    // Dark specks on light paper, light specks on dark paper.
-    const shade = palette.dark ? 255 : 0;
+    const image = ctx.createImageData(pixels, pixels);
+    const shade = dark ? 255 : 0;
     for (let i = 0; i < image.data.length; i += 4) {
         image.data[i] = shade;
         image.data[i + 1] = shade;
         image.data[i + 2] = shade;
         image.data[i + 3] = random() * GRAIN_STRENGTH * 255;
     }
-    tileCtx.putImageData(image, 0, 0);
+    ctx.putImageData(image, 0, 0);
+    return new Promise((resolve) => tile.toBlob(resolve, "image/png"));
+}
 
-    const pattern = ctx.createPattern(tile, "repeat");
-    if (!pattern) return;
-    // Identity transform: one tile pixel is one device pixel, so the grain stays crisp on dense screens.
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = pattern;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+/**
+ * The film grain is the page's own CSS background (see `body` in base.css), not part of the canvas. The browser paints
+ * it behind everything and always fills the whole screen, so mobile address bars hiding and showing can never leave
+ * a gap. This only makes the tile (one device pixel per speck, so it stays crisp on dense screens) and hands it to
+ * the stylesheet through two custom properties; it is rebuilt when the theme or the pixel ratio changes.
+ */
+function useGrain() {
+    useEffect(() => {
+        const root = document.documentElement;
+        let current = "";
+        let dpr = 0;
+        let dark: boolean | null = null;
+        let stopped = false;
+
+        const apply = async () => {
+            const nextDpr = window.devicePixelRatio || 1;
+            const nextDark = root.classList.contains("dark");
+            if (nextDpr === dpr && nextDark === dark) return;
+            dpr = nextDpr;
+            dark = nextDark;
+
+            const pixels = Math.round(GRAIN_TILE * dpr);
+            const blob = await grainTile(pixels, nextDark);
+            if (!blob || stopped) return;
+            const url = URL.createObjectURL(blob);
+            root.style.setProperty("--grain-image", `url(${url})`);
+            root.style.setProperty("--grain-size", `${pixels / dpr}px`);
+            if (current) URL.revokeObjectURL(current);
+            current = url;
+        };
+        void apply();
+
+        // Zooming the page changes the pixel ratio and fires a resize.
+        window.addEventListener("resize", apply);
+        const themeWatcher = new MutationObserver(apply);
+        themeWatcher.observe(root, { attributes: true, attributeFilter: ["class"] });
+
+        return () => {
+            stopped = true;
+            window.removeEventListener("resize", apply);
+            themeWatcher.disconnect();
+            root.style.removeProperty("--grain-image");
+            root.style.removeProperty("--grain-size");
+            if (current) URL.revokeObjectURL(current);
+        };
+    }, []);
 }
 
 const LEAF_COUNT = 12;
@@ -146,23 +180,26 @@ type Box = { x: number; y: number; width: number; height: number };
 const pixelRatio = () => Math.min(MAX_DPR, window.devicePixelRatio || 1);
 
 /**
- * The public site's backdrop, all on one canvas, built the way innei.in builds theirs: fixed behind the page, deaf to
- * the pointer, resized through a debounced ResizeObserver, with a capped frame rate and pixel ratio and a fade-in.
- * The film grain is drawn once into an off-screen copy and shown as the base layer. When the footer switch is on,
- * and the visitor hasn't asked for reduced motion, leaves float across it on slow water with a faint ripple under
- * each. Each frame only the small areas the leaves touched are restored from the grain copy and redrawn, so the
- * full-screen grain is never repainted and the leaves always sit on top of it.
+ * The public site's backdrop. The film grain is plain CSS on the page (see useGrain). On top of it, a transparent
+ * canvas, built the way innei.in builds theirs: fixed, deaf to the pointer, resized through a debounced
+ * ResizeObserver, with a capped frame rate and pixel ratio and a fade-in. When the footer switch is on, and the
+ * visitor hasn't asked for reduced motion, leaves float across it on slow water with a faint ripple under each.
+ * Each frame only the small areas the leaves touched are cleared and redrawn.
+ *
+ * The canvas is sized to the large viewport (100lvh), the height with mobile toolbars hidden. That size never
+ * changes while scrolling, so there is nothing to re-measure when the address bar slides away, and the canvas always
+ * covers the whole screen.
  */
 export function PaperBackground() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const { enabled } = useBackgroundEffect();
+    useGrain();
 
     useEffect(() => {
         const canvas = canvasRef.current;
         const ctx = canvas?.getContext("2d");
         if (!canvas || !ctx) return;
 
-        const grain = document.createElement("canvas");
         const shapes = buildShapes();
         const animate = enabled && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -171,7 +208,7 @@ export function PaperBackground() {
         let height = 0;
         let dpr = 1;
         let sizeKey = "";
-        // Where the leaves were drawn last frame, to be restored from the grain copy before drawing the next.
+        // Where the leaves were drawn last frame, to be cleared before drawing the next.
         let dirty: Box[] = [];
 
         const keyOf = () => `${canvas.clientWidth}x${canvas.clientHeight}@${pixelRatio()}`;
@@ -181,11 +218,9 @@ export function PaperBackground() {
             height = canvas.clientHeight;
             dpr = pixelRatio();
             sizeKey = keyOf();
+            // Setting the size also clears the canvas.
             canvas.width = Math.round(width * dpr);
             canvas.height = Math.round(height * dpr);
-            drawGrain(grain, width, height, dpr, palette);
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.drawImage(grain, 0, 0);
             dirty = [];
         };
         paint();
@@ -199,7 +234,6 @@ export function PaperBackground() {
         resizeWatcher.observe(canvas);
         const themeWatcher = new MutationObserver(() => {
             palette = readPalette();
-            paint();
         });
         themeWatcher.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
@@ -215,11 +249,7 @@ export function PaperBackground() {
 
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             ctx.globalAlpha = 1;
-            for (const box of dirty) {
-                // The grain is mostly transparent, so the old leaf must be wiped before the grain goes back over it.
-                ctx.clearRect(box.x, box.y, box.width, box.height);
-                ctx.drawImage(grain, box.x, box.y, box.width, box.height, box.x, box.y, box.width, box.height);
-            }
+            for (const box of dirty) ctx.clearRect(box.x, box.y, box.width, box.height);
             dirty = [];
 
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -281,5 +311,7 @@ export function PaperBackground() {
         };
     }, [enabled]);
 
-    return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 size-full" />;
+    return (
+        <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 h-lvh w-full" />
+    );
 }

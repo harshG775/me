@@ -34,10 +34,7 @@ function ProjectPage() {
     return (
         <main>
             <Container className="pt-12 pb-6 sm:pt-16">
-                <Link
-                    to="/projects"
-                    className="font-mono text-xs tracking-wider text-muted-foreground uppercase transition-colors hover:text-primary"
-                >
+                <Link to="/projects" className="text-sm text-muted-foreground transition-colors hover:text-primary">
                     &larr; All projects
                 </Link>
 
@@ -65,25 +62,19 @@ function ProjectPage() {
                     >
                         {project.role && (
                             <div>
-                                <dt className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-                                    Role
-                                </dt>
+                                <dt className="text-sm text-muted-foreground">Role</dt>
                                 <dd className="mt-1">{project.role}</dd>
                             </div>
                         )}
                         {project.stack.length > 0 && (
                             <div className="sm:col-span-2">
-                                <dt className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-                                    Stack
-                                </dt>
+                                <dt className="text-sm text-muted-foreground">Stack</dt>
                                 <dd className="mt-1">{project.stack.join(", ")}</dd>
                             </div>
                         )}
                         {(project.href || project.repoUrl) && (
                             <div>
-                                <dt className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-                                    Links
-                                </dt>
+                                <dt className="text-sm text-muted-foreground">Links</dt>
                                 <dd className="mt-1 flex gap-4">
                                     {project.href && (
                                         <a

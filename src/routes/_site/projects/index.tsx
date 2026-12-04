@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { ProjectList } from "#/components/site/project-row";
-import { Container, Eyebrow } from "#/components/site/section";
+import { Container } from "#/components/site/section";
 import { getProjects } from "#/lib/portfolio/portfolio.functions";
 import { cn } from "cn";
 
@@ -24,11 +24,7 @@ function ProjectsPage() {
     return (
         <main>
             <Container className="pt-16 pb-6 sm:pt-24">
-                <Eyebrow className="reveal">Projects</Eyebrow>
-                <h1
-                    className="reveal mt-2 font-heading text-4xl sm:text-6xl"
-                    style={{ "--i": 1 } as React.CSSProperties}
-                >
+                <h1 className="reveal font-heading text-4xl sm:text-6xl" style={{ "--i": 1 } as React.CSSProperties}>
                     Selected work
                 </h1>
                 <p
@@ -47,7 +43,7 @@ function ProjectsPage() {
                                 aria-pressed={category === name}
                                 onClick={() => setCategory(name)}
                                 className={cn(
-                                    "rounded-full border px-3 py-1 font-mono text-xs tracking-wider uppercase transition-colors",
+                                    "rounded-full border px-3 py-1 text-sm transition-colors",
                                     category === name
                                         ? "border-primary bg-primary/10 text-primary"
                                         : "text-muted-foreground hover:text-foreground",

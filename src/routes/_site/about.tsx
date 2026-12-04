@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ExperienceList } from "#/components/site/experience-list";
-import { Container, Eyebrow, Section } from "#/components/site/section";
+import { Container, Section } from "#/components/site/section";
 import { SiteLink } from "#/components/site/site-link";
 import { getAboutPage } from "#/lib/portfolio/portfolio.functions";
 
@@ -17,11 +17,7 @@ function AboutPage() {
     return (
         <main>
             <Container className="pt-16 pb-6 sm:pt-24">
-                <Eyebrow className="reveal">About</Eyebrow>
-                <h1
-                    className="reveal mt-2 font-heading text-4xl sm:text-6xl"
-                    style={{ "--i": 1 } as React.CSSProperties}
-                >
+                <h1 className="reveal font-heading text-4xl sm:text-6xl" style={{ "--i": 1 } as React.CSSProperties}>
                     A bit about me
                 </h1>
                 <div
@@ -35,20 +31,18 @@ function AboutPage() {
                     ))}
                 </div>
 
-                <Section id="experience" eyebrow="Experience" title="Where I've worked">
+                <Section id="experience" title="Where I've worked">
                     <ExperienceList items={experience} showBullets />
                 </Section>
 
-                <Section id="skills" eyebrow="Skills" title="What I work with">
+                <Section id="skills" title="What I work with">
                     <dl className="border-b">
                         {skills.map((group) => (
                             <div
                                 key={group.label}
                                 className="grid gap-x-8 gap-y-1 border-t py-5 sm:grid-cols-[10rem_1fr]"
                             >
-                                <dt className="font-mono text-xs leading-6 tracking-wider text-muted-foreground uppercase">
-                                    {group.label}
-                                </dt>
+                                <dt className="text-sm leading-6 text-muted-foreground">{group.label}</dt>
                                 <dd>
                                     <p className="text-lg leading-snug">{group.items.join(", ")}</p>
                                     {group.usedIn && (
@@ -61,7 +55,7 @@ function AboutPage() {
                 </Section>
 
                 {about.education.length > 0 && (
-                    <Section id="education" eyebrow="Education" title="Where I studied">
+                    <Section id="education" title="Where I studied">
                         <ul className="space-y-3 border-t pt-5 text-base leading-relaxed">
                             {about.education.map((entry) => (
                                 <li key={entry}>{entry}</li>
@@ -70,7 +64,7 @@ function AboutPage() {
                     </Section>
                 )}
 
-                <Section id="contact" eyebrow="Contact" title={contact.heading}>
+                <Section id="contact" title={contact.heading}>
                     <p className="max-w-prose text-base leading-relaxed text-muted-foreground sm:text-lg">
                         {contact.body}
                     </p>

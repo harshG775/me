@@ -37,8 +37,7 @@ export const Route = createFileRoute("/_site/")({
     component: HomePage,
 });
 
-const moreLink =
-    "font-mono text-xs tracking-wider text-muted-foreground uppercase transition-colors hover:text-primary";
+const moreLink = "text-sm text-muted-foreground transition-colors hover:text-primary";
 
 function HomePage() {
     const { hero, intro, projects, experience, contact } = Route.useLoaderData();
@@ -50,7 +49,6 @@ function HomePage() {
             <Container>
                 <Section
                     id="work"
-                    eyebrow="Selected work"
                     title="Things I've built"
                     action={
                         <SiteLink href="/projects" className={moreLink}>
@@ -63,7 +61,6 @@ function HomePage() {
 
                 <Section
                     id="experience"
-                    eyebrow="Experience"
                     title="Where I've worked"
                     action={
                         <SiteLink href="/about" className={moreLink}>
@@ -74,7 +71,7 @@ function HomePage() {
                     <ExperienceList items={experience} />
                 </Section>
 
-                <Section id="contact" eyebrow="Contact" title={contact.heading} centered>
+                <Section id="contact" title={contact.heading} centered>
                     <p className="mx-auto max-w-prose text-base leading-relaxed text-muted-foreground sm:text-lg">
                         {contact.body}
                     </p>
