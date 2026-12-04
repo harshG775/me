@@ -77,3 +77,38 @@ export function ExperienceList({ items, showBullets = false }: { items: Experien
         </div>
     );
 }
+
+/**
+ * Roles as short notes for the home page's side column: a rule down the left of each, in the accent colour for the
+ * current one, then the title, where, and when.
+ */
+export function ExperienceNotes({ items }: { items: ExperienceItem[] }) {
+    return (
+        <ol className="space-y-6">
+            {items.map((item, index) => (
+                <RevealItem
+                    key={`${item.title}-${item.date}`}
+                    index={index}
+                    className={cn(
+                        "border-l-2 pl-4",
+                        item.isCurrent ? "border-primary dark:border-sidebar-primary" : "border-border",
+                    )}
+                >
+                    <h3 className="font-heading text-lg leading-snug">
+                        {item.title}
+                        {item.isCurrent && (
+                            <span className="ml-2 rounded-full border px-2 py-0.5 align-middle font-sans text-xs font-medium text-primary dark:text-sidebar-primary">
+                                Now
+                            </span>
+                        )}
+                    </h3>
+                    <p className="mt-0.5 text-sm text-muted-foreground">
+                        {item.subtitle}
+                        {item.meta ? ` / ${item.meta}` : ""}
+                    </p>
+                    <p className="mt-0.5 text-sm text-muted-foreground tabular-nums">{item.date}</p>
+                </RevealItem>
+            ))}
+        </ol>
+    );
+}

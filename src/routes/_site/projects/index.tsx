@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { ProjectList } from "#/components/site/project-row";
-import { Container } from "#/components/site/section";
+import { Container, PageTag } from "#/components/site/section";
 import { getProjects } from "#/lib/portfolio/portfolio.functions";
 import { cn } from "cn";
 
@@ -24,7 +24,11 @@ function ProjectsPage() {
     return (
         <main>
             <Container className="pt-16 pb-6 sm:pt-24">
-                <h1 className="reveal font-heading text-4xl sm:text-6xl" style={{ "--i": 1 } as React.CSSProperties}>
+                <PageTag className="reveal">Projects</PageTag>
+                <h1
+                    className="reveal mt-2 font-sans text-3xl font-medium tracking-tight sm:text-4xl"
+                    style={{ "--i": 1 } as React.CSSProperties}
+                >
                     Selected work
                 </h1>
                 <p

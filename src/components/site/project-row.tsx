@@ -69,3 +69,76 @@ export function ProjectList({ projects }: { projects: Project[] }) {
         </ul>
     );
 }
+
+function RailContent({ project, lead }: { project: Project; lead: boolean }) {
+    return (
+        <>
+            <div className="flex items-baseline justify-between gap-4">
+                <h3
+                    className={cn(
+                        "font-heading transition-colors group-hover:text-primary dark:group-hover:text-sidebar-primary",
+                        lead ? "text-2xl sm:text-[1.7rem]" : "text-xl",
+                    )}
+                >
+                    {project.title}
+                </h3>
+                {project.year && (
+                    <span className="shrink-0 text-sm text-muted-foreground tabular-nums">{project.year}</span>
+                )}
+            </div>
+            <p className="mt-0.5 text-sm text-muted-foreground">{project.category}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+            {project.result && <p className="mt-1.5 text-sm font-medium">{project.result}</p>}
+        </>
+    );
+}
+
+/**
+ * The home page's project list: a rail down the left with a numbered stop for each project, the newest first. The
+ * rail is drawn in the accent colour and fades out towards the last one.
+ */
+export function ProjectRail({ projects }: { projects: Project[] }) {
+    return (
+        <div className="relative">
+            <div
+                aria-hidden="true"
+                className="absolute top-4 bottom-4 left-3 w-px bg-linear-to-b from-primary via-primary/40 to-transparent dark:from-sidebar-primary dark:via-sidebar-primary/40"
+            />
+            <ol>
+                {projects.map((project, index) => {
+                    const target = projectTarget(project);
+                    const lead = index === 0;
+                    const className = "group grid grid-cols-[1.5rem_1fr] gap-x-5 py-5";
+                    const content = (
+                        <>
+                            <span
+                                aria-hidden="true"
+                                className={cn(
+                                    "relative z-10 mt-1.5 h-5 bg-background text-center font-mono text-[11px] leading-5 text-muted-foreground",
+                                    lead && "text-primary dark:text-sidebar-primary",
+                                )}
+                            >
+                                {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <div className="min-w-0">
+                                <RailContent project={project} lead={lead} />
+                            </div>
+                        </>
+                    );
+
+                    return (
+                        <RevealItem key={project.title} index={index}>
+                            {target ? (
+                                <SiteLink href={target} className={className}>
+                                    {content}
+                                </SiteLink>
+                            ) : (
+                                <div className={className}>{content}</div>
+                            )}
+                        </RevealItem>
+                    );
+                })}
+            </ol>
+        </div>
+    );
+}
