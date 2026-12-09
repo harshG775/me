@@ -1,5 +1,5 @@
 export const header = {
-    logo: { src: "/logo.svg", alt: "portfolio logo", href: "#top" },
+    logo: { src: "/logo.webp", alt: "portfolio logo", href: "#top" },
     nav: [
         { label: "Projects", href: "/projects" },
         { label: "About", href: "/about" },

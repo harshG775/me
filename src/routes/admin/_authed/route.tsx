@@ -17,6 +17,7 @@ import {
     SidebarFooter,
     SidebarGroup,
     SidebarGroupContent,
+    SidebarGroupLabel,
     SidebarHeader,
     SidebarInset,
     SidebarMenu,
@@ -39,14 +40,31 @@ export const Route = createFileRoute("/admin/_authed")({
     component: AdminLayout,
 });
 
-const navItems = [
-    { to: "/admin", label: "Dashboard", icon: LayoutDashboardIcon, exact: true },
-    { to: "/admin/profile", label: "Profile", icon: UserIcon, exact: false },
-    { to: "/admin/projects", label: "Projects", icon: FolderIcon, exact: false },
-    { to: "/admin/experience", label: "Experience", icon: BriefcaseIcon, exact: false },
-    { to: "/admin/skills", label: "Skills", icon: WrenchIcon, exact: false },
-    { to: "/admin/resume", label: "Resume", icon: FileTextIcon, exact: false },
-    { to: "/admin/links", label: "Links and navigation", icon: LinkIcon, exact: false },
+/** Pages are what visitors see, Content is the reusable data they pull from, Settings are site-wide values. */
+const navGroups = [
+    {
+        label: null,
+        items: [{ to: "/admin", label: "Dashboard", icon: LayoutDashboardIcon, exact: true }],
+    },
+    {
+        label: "Pages",
+        items: [{ to: "/admin/resume", label: "Resume", icon: FileTextIcon, exact: false }],
+    },
+    {
+        label: "Content",
+        items: [
+            { to: "/admin/projects", label: "Projects", icon: FolderIcon, exact: false },
+            { to: "/admin/experience", label: "Experience", icon: BriefcaseIcon, exact: false },
+            { to: "/admin/skills", label: "Skills", icon: WrenchIcon, exact: false },
+        ],
+    },
+    {
+        label: "Settings",
+        items: [
+            { to: "/admin/profile", label: "Profile", icon: UserIcon, exact: false },
+            { to: "/admin/links", label: "Links and navigation", icon: LinkIcon, exact: false },
+        ],
+    },
 ] as const;
 
 function AdminLayout() {
@@ -66,23 +84,28 @@ function AdminLayout() {
                     <span className="px-2 py-1 text-base font-semibold">Admin</span>
                 </SidebarHeader>
                 <SidebarContent>
-                    <SidebarGroup>
-                        <SidebarGroupContent>
-                            <SidebarMenu>
-                                {navItems.map((item) => (
-                                    <SidebarMenuItem key={item.to}>
-                                        <SidebarMenuButton
-                                            isActive={item.exact ? pathname === item.to : pathname.startsWith(item.to)}
-                                            render={<Link to={item.to} />}
-                                        >
-                                            <item.icon />
-                                            <span>{item.label}</span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-                                ))}
-                            </SidebarMenu>
-                        </SidebarGroupContent>
-                    </SidebarGroup>
+                    {navGroups.map((group) => (
+                        <SidebarGroup key={group.label ?? "main"}>
+                            {group.label && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
+                            <SidebarGroupContent>
+                                <SidebarMenu>
+                                    {group.items.map((item) => (
+                                        <SidebarMenuItem key={item.to}>
+                                            <SidebarMenuButton
+                                                isActive={
+                                                    item.exact ? pathname === item.to : pathname.startsWith(item.to)
+                                                }
+                                                render={<Link to={item.to} />}
+                                            >
+                                                <item.icon />
+                                                <span>{item.label}</span>
+                                            </SidebarMenuButton>
+                                        </SidebarMenuItem>
+                                    ))}
+                                </SidebarMenu>
+                            </SidebarGroupContent>
+                        </SidebarGroup>
+                    ))}
                 </SidebarContent>
                 <SidebarFooter>
                     <p className="truncate px-2 text-xs text-muted-foreground">{session.user.email}</p>

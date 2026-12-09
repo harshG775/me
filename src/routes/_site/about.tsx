@@ -1,3 +1,4 @@
+import { PUBLIC_STALE_TIME } from "#/lib/portfolio/constants";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ExperienceList } from "#/components/site/experience-list";
@@ -6,6 +7,8 @@ import { SiteLink } from "#/components/site/site-link";
 import { getAboutPage } from "#/lib/portfolio/portfolio.functions";
 
 export const Route = createFileRoute("/_site/about")({
+    staleTime: PUBLIC_STALE_TIME,
+    preloadStaleTime: PUBLIC_STALE_TIME,
     loader: () => getAboutPage(),
     head: () => ({ meta: [{ title: "About" }] }),
     component: AboutPage,

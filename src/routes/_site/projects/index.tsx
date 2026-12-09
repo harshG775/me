@@ -1,3 +1,4 @@
+import { PUBLIC_STALE_TIME } from "#/lib/portfolio/constants";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -7,6 +8,8 @@ import { getProjects } from "#/lib/portfolio/portfolio.functions";
 import { cn } from "cn";
 
 export const Route = createFileRoute("/_site/projects/")({
+    staleTime: PUBLIC_STALE_TIME,
+    preloadStaleTime: PUBLIC_STALE_TIME,
     loader: () => getProjects(),
     head: () => ({ meta: [{ title: "Projects" }] }),
     component: ProjectsPage,

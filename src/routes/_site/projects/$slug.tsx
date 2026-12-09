@@ -1,3 +1,4 @@
+import { PUBLIC_STALE_TIME } from "#/lib/portfolio/constants";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { Markdown } from "#/components/site/markdown";
@@ -6,6 +7,8 @@ import { NotFound } from "#/components/not-found";
 import { getProjectPage } from "#/lib/portfolio/portfolio.functions";
 
 export const Route = createFileRoute("/_site/projects/$slug")({
+    staleTime: PUBLIC_STALE_TIME,
+    preloadStaleTime: PUBLIC_STALE_TIME,
     loader: async ({ params }) => {
         const project = await getProjectPage({ data: { slug: params.slug } });
         if (!project) throw notFound();
