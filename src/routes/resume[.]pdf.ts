@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { eq } from "drizzle-orm";
 
 import { db } from "#/lib/db";
-import { RESUME_ID, resume } from "#/lib/db/schema";
+import { resume } from "#/lib/db/schema";
 
-/** Serves the PDF compiled in the admin. The public site never loads the Typst compiler. */
+/** Serves the published resume's PDF, compiled in the admin. The public site never loads the Typst compiler. */
 export const Route = createFileRoute("/resume.pdf")({
     server: {
         handlers: {
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/resume.pdf")({
                 const row = await db
                     .select({ pdfBase64: resume.pdfBase64 })
                     .from(resume)
-                    .where(eq(resume.id, RESUME_ID))
+                    .where(eq(resume.isPublished, true))
                     .get();
                 if (!row?.pdfBase64) return new Response("Not found", { status: 404 });
 

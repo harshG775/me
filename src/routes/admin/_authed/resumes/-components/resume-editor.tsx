@@ -1,30 +1,32 @@
-import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
+import { Link } from "@tanstack/react-router";
+import { ArrowLeftIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "#/components/ui/button";
+import { Input } from "#/components/ui/input";
 import { Textarea } from "#/components/ui/textarea";
-import { getResumeEditor, saveResume } from "#/lib/admin/resume.functions";
+import type { ResumeInput } from "#/lib/admin/resume.schema";
 import { resumeToTypst } from "#/lib/portfolio/resume-typst";
 import { bytesToBase64, compileTypstToPdf } from "#/lib/resume/compile-typst";
 
-export const Route = createFileRoute("/admin/_authed/resume")({
-    loader: () => getResumeEditor(),
-    component: ResumePage,
-});
+type ResumeEditorProps = {
+    initialName: string;
+    initialSource: string;
+    submitLabel: string;
+    /** Stores the resume. A thrown error shows an error toast; the editor keeps the current text either way. */
+    onSave: (values: ResumeInput) => Promise<void>;
+};
 
-function ResumePage() {
-    const saved = Route.useLoaderData();
-    const router = useRouter();
-    const save = useServerFn(saveResume);
-
-    const [source, setSource] = useState(() => saved?.typstSource ?? resumeToTypst());
+/** Edits one resume's Typst source, compiles it to a PDF in the browser, and stores both on save. */
+export function ResumeEditor({ initialName, initialSource, submitLabel, onSave }: ResumeEditorProps) {
+    const [name, setName] = useState(initialName);
+    const [source, setSource] = useState(initialSource);
     const [status, setStatus] = useState<"idle" | "compiling" | "error">("compiling");
     const [error, setError] = useState("");
     const [previewUrl, setPreviewUrl] = useState<string>();
-    const [publishing, setPublishing] = useState(false);
-    // The PDF that matches the current source, so publishing doesn't compile a second time.
+    const [saving, setSaving] = useState(false);
+    // The PDF that matches the current source, so saving does not compile a second time.
     const compiled = useRef<{ source: string; pdf: Uint8Array } | null>(null);
 
     // Recompile shortly after typing stops; results for an older source are dropped.
@@ -56,38 +58,58 @@ function ResumePage() {
         };
     }, [source]);
 
-    async function publish() {
+    async function save() {
+        if (!name.trim()) {
+            toast.error("Give the resume a name.");
+            return;
+        }
         if (compiled.current?.source !== source) {
             toast.error("Wait for the preview to finish compiling.");
             return;
         }
-        setPublishing(true);
+
+        setSaving(true);
         try {
-            await save({ data: { typstSource: source, pdfBase64: bytesToBase64(compiled.current.pdf) } });
-            await router.invalidate();
-            toast.success("Resume published.");
+            await onSave({ name, typstSource: source, pdfBase64: bytesToBase64(compiled.current.pdf) });
         } catch {
-            toast.error("Could not publish the resume. Try again.");
+            toast.error("Could not save the resume. Try again.");
         } finally {
-            setPublishing(false);
+            setSaving(false);
         }
     }
 
     return (
         <section className="space-y-4">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                    <h1 className="text-2xl font-semibold tracking-tight">Resume</h1>
-                    <p className="text-sm text-muted-foreground">
-                        Edit the Typst source; it compiles to a PDF in your browser. Publishing stores that PDF and the
-                        public <span className="font-mono">/resume</span> page just shows it.
-                        {saved ? "" : " Nothing is published yet, so the page shows the built-in HTML resume."}
-                    </p>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+                <div className="space-y-2">
+                    <Button
+                        variant="ghost"
+                        size="sm"
+                        className="-ml-2"
+                        nativeButton={false}
+                        render={<Link to="/admin/resumes" />}
+                    >
+                        <ArrowLeftIcon />
+                        All resumes
+                    </Button>
+                    <Input
+                        aria-label="Resume name"
+                        placeholder="Resume name, e.g. Front-end"
+                        value={name}
+                        maxLength={60}
+                        onChange={(event) => setName(event.target.value)}
+                        className="w-72"
+                    />
                 </div>
-                <Button onClick={publish} disabled={publishing || status !== "idle"}>
-                    {publishing ? "Publishing…" : "Publish"}
+                <Button onClick={save} disabled={saving || status !== "idle"}>
+                    {saving ? "Saving…" : submitLabel}
                 </Button>
             </div>
+            <p className="text-sm text-muted-foreground">
+                Edit the Typst source; it compiles to a PDF in your browser. Saving stores the source and the PDF. Turn
+                on <span className="font-medium">Published</span> in the list to put a resume on{" "}
+                <span className="font-mono">/resume</span>.
+            </p>
 
             <div className="grid gap-4 lg:grid-cols-2">
                 <div className="space-y-2">

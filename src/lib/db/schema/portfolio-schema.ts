@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { check, index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { check, index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 import { PROJECT_CATEGORIES, SOCIAL_PLATFORMS } from "#/lib/portfolio/constants";
 
@@ -130,19 +130,27 @@ export const project = sqliteTable(
     (table) => [index("project_sort_order_idx").on(table.sortOrder)],
 );
 
-export const RESUME_ID = "main";
-
 /**
- * Exactly one row: the Typst source edited in the admin and the PDF it last compiled to. The PDF is base64 text
- * (about 100 KB) so it needs no extra storage binding; the public site only ever serves these bytes, never compiles.
+ * Any number of resumes, each the Typst source edited in the admin and the PDF it last compiled to. At most one is
+ * published: that one is what `/resume` and `/resume.pdf` show. The PDF is base64 text (about 100 KB) so it needs no
+ * extra storage binding; the public site only ever serves these bytes, never compiles.
  */
 export const resume = sqliteTable(
     "resume",
     {
-        id: text("id").primaryKey().default(RESUME_ID),
+        id: id(),
+        /** Only shown in the admin, to tell resumes apart (for example "Front-end" or "Full-stack"). */
+        name: text("name").notNull(),
         typstSource: text("typst_source").notNull(),
         pdfBase64: text("pdf_base64"),
+        isPublished: integer("is_published", { mode: "boolean" }).notNull().default(false),
+        createdAt: createdAt(),
         updatedAt: updatedAt(),
     },
-    (table) => [check("resume_singleton", sql`${table.id} = 'main'`)],
+    (table) => [
+        // A partial unique index: any number of unpublished rows, but only one row can have is_published = 1.
+        uniqueIndex("resume_one_published_idx")
+            .on(table.isPublished)
+            .where(sql`is_published = 1`),
+    ],
 );

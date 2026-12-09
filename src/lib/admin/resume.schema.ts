@@ -7,6 +7,7 @@ export const MAX_PDF_BASE64 = 1_000_000;
 const PDF_BASE64_PREFIX = "JVBERi0";
 
 export const resumeInputSchema = z.object({
+    name: z.string().trim().min(1, "Give the resume a name").max(60, "Keep the name under 60 characters"),
     typstSource: z.string().min(1, "The resume source can't be empty").max(100_000),
     pdfBase64: z
         .string()
