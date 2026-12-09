@@ -1,5 +1,5 @@
 export const hero = {
-    profileImage: { src: "/profile.png", alt: "Harsh Gaur" },
+    profileImage: { src: "/profile.webp", alt: "Harsh Gaur" },
     name: "Harsh",
     tagline: {
         prefix: "I orchestrate",

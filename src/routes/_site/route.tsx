@@ -1,3 +1,4 @@
+import { PUBLIC_STALE_TIME } from "#/lib/portfolio/constants";
 import { Outlet, createFileRoute } from "@tanstack/react-router";
 
 import { ErrorFallback } from "#/components/error-fallback";
@@ -8,6 +9,8 @@ import { SiteHeader } from "#/components/site/site-header";
 import { getSiteChrome } from "#/lib/portfolio/portfolio.functions";
 
 export const Route = createFileRoute("/_site")({
+    staleTime: PUBLIC_STALE_TIME,
+    preloadStaleTime: PUBLIC_STALE_TIME,
     loader: () => getSiteChrome(),
     head: ({ loaderData }) => ({
         meta: loaderData

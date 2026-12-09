@@ -1,3 +1,4 @@
+import { PUBLIC_STALE_TIME } from "#/lib/portfolio/constants";
 import { createFileRoute } from "@tanstack/react-router";
 
 import * as m from "motion/react-m";
@@ -13,6 +14,8 @@ import { getHomePage } from "#/lib/portfolio/portfolio.functions";
 import { seo } from "#/lib/seo";
 
 export const Route = createFileRoute("/_site/")({
+    staleTime: PUBLIC_STALE_TIME,
+    preloadStaleTime: PUBLIC_STALE_TIME,
     loader: () => getHomePage(),
     head: ({ loaderData }) => {
         if (!loaderData) return {};

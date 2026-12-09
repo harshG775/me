@@ -1,3 +1,4 @@
+import { PUBLIC_STALE_TIME } from "#/lib/portfolio/constants";
 import { createFileRoute } from "@tanstack/react-router";
 import { DownloadIcon, ExternalLinkIcon } from "lucide-react";
 
@@ -7,6 +8,8 @@ import { Button } from "#/components/ui/button";
 import { getResumeStatus } from "#/lib/portfolio/portfolio.functions";
 
 export const Route = createFileRoute("/_site/resume")({
+    staleTime: PUBLIC_STALE_TIME,
+    preloadStaleTime: PUBLIC_STALE_TIME,
     loader: () => getResumeStatus(),
     head: () => ({ meta: [{ title: "Resume" }] }),
     component: ResumePage,
