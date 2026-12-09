@@ -24,7 +24,6 @@ import { Route as SiteProjectsSlugRouteImport } from './routes/_site/projects/$s
 import { Route as AdminAuthedIndexRouteImport } from './routes/admin/_authed/index'
 import { Route as AdminAuthedLinksRouteImport } from './routes/admin/_authed/links'
 import { Route as AdminAuthedProfileRouteImport } from './routes/admin/_authed/profile'
-import { Route as AdminAuthedResumeRouteImport } from './routes/admin/_authed/resume'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AdminAuthedExperienceIndexRouteImport } from './routes/admin/_authed/experience/index'
 import { Route as AdminAuthedExperienceExperienceIdRouteImport } from './routes/admin/_authed/experience/$experienceId'
@@ -32,6 +31,9 @@ import { Route as AdminAuthedExperienceNewRouteImport } from './routes/admin/_au
 import { Route as AdminAuthedProjectsIndexRouteImport } from './routes/admin/_authed/projects/index'
 import { Route as AdminAuthedProjectsProjectIdRouteImport } from './routes/admin/_authed/projects/$projectId'
 import { Route as AdminAuthedProjectsNewRouteImport } from './routes/admin/_authed/projects/new'
+import { Route as AdminAuthedResumesIndexRouteImport } from './routes/admin/_authed/resumes/index'
+import { Route as AdminAuthedResumesResumeIdRouteImport } from './routes/admin/_authed/resumes/$resumeId'
+import { Route as AdminAuthedResumesNewRouteImport } from './routes/admin/_authed/resumes/new'
 import { Route as AdminAuthedSkillsIndexRouteImport } from './routes/admin/_authed/skills/index'
 import { Route as AdminAuthedSkillsSkillIdRouteImport } from './routes/admin/_authed/skills/$skillId'
 import { Route as AdminAuthedSkillsNewRouteImport } from './routes/admin/_authed/skills/new'
@@ -110,11 +112,6 @@ const AdminAuthedProfileRoute = AdminAuthedProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AdminAuthedRouteRoute,
 } as any)
-const AdminAuthedResumeRoute = AdminAuthedResumeRouteImport.update({
-  id: '/resume',
-  path: '/resume',
-  getParentRoute: () => AdminAuthedRouteRoute,
-} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -155,6 +152,22 @@ const AdminAuthedProjectsNewRoute = AdminAuthedProjectsNewRouteImport.update({
   path: '/projects/new',
   getParentRoute: () => AdminAuthedRouteRoute,
 } as any)
+const AdminAuthedResumesIndexRoute = AdminAuthedResumesIndexRouteImport.update({
+  id: '/resumes/',
+  path: '/resumes/',
+  getParentRoute: () => AdminAuthedRouteRoute,
+} as any)
+const AdminAuthedResumesResumeIdRoute =
+  AdminAuthedResumesResumeIdRouteImport.update({
+    id: '/resumes/$resumeId',
+    path: '/resumes/$resumeId',
+    getParentRoute: () => AdminAuthedRouteRoute,
+  } as any)
+const AdminAuthedResumesNewRoute = AdminAuthedResumesNewRouteImport.update({
+  id: '/resumes/new',
+  path: '/resumes/new',
+  getParentRoute: () => AdminAuthedRouteRoute,
+} as any)
 const AdminAuthedSkillsIndexRoute = AdminAuthedSkillsIndexRouteImport.update({
   id: '/skills/',
   path: '/skills/',
@@ -185,7 +198,6 @@ export interface FileRoutesByFullPath {
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/links': typeof AdminAuthedLinksRoute
   '/admin/profile': typeof AdminAuthedProfileRoute
-  '/admin/resume': typeof AdminAuthedResumeRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/projects/': typeof SiteProjectsIndexRoute
   '/admin/': typeof AdminAuthedIndexRoute
@@ -193,10 +205,13 @@ export interface FileRoutesByFullPath {
   '/admin/experience/new': typeof AdminAuthedExperienceNewRoute
   '/admin/projects/$projectId': typeof AdminAuthedProjectsProjectIdRoute
   '/admin/projects/new': typeof AdminAuthedProjectsNewRoute
+  '/admin/resumes/$resumeId': typeof AdminAuthedResumesResumeIdRoute
+  '/admin/resumes/new': typeof AdminAuthedResumesNewRoute
   '/admin/skills/$skillId': typeof AdminAuthedSkillsSkillIdRoute
   '/admin/skills/new': typeof AdminAuthedSkillsNewRoute
   '/admin/experience/': typeof AdminAuthedExperienceIndexRoute
   '/admin/projects/': typeof AdminAuthedProjectsIndexRoute
+  '/admin/resumes/': typeof AdminAuthedResumesIndexRoute
   '/admin/skills/': typeof AdminAuthedSkillsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -211,7 +226,6 @@ export interface FileRoutesByTo {
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/links': typeof AdminAuthedLinksRoute
   '/admin/profile': typeof AdminAuthedProfileRoute
-  '/admin/resume': typeof AdminAuthedResumeRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/projects': typeof SiteProjectsIndexRoute
   '/admin': typeof AdminAuthedIndexRoute
@@ -219,10 +233,13 @@ export interface FileRoutesByTo {
   '/admin/experience/new': typeof AdminAuthedExperienceNewRoute
   '/admin/projects/$projectId': typeof AdminAuthedProjectsProjectIdRoute
   '/admin/projects/new': typeof AdminAuthedProjectsNewRoute
+  '/admin/resumes/$resumeId': typeof AdminAuthedResumesResumeIdRoute
+  '/admin/resumes/new': typeof AdminAuthedResumesNewRoute
   '/admin/skills/$skillId': typeof AdminAuthedSkillsSkillIdRoute
   '/admin/skills/new': typeof AdminAuthedSkillsNewRoute
   '/admin/experience': typeof AdminAuthedExperienceIndexRoute
   '/admin/projects': typeof AdminAuthedProjectsIndexRoute
+  '/admin/resumes': typeof AdminAuthedResumesIndexRoute
   '/admin/skills': typeof AdminAuthedSkillsIndexRoute
 }
 export interface FileRoutesById {
@@ -240,7 +257,6 @@ export interface FileRoutesById {
   '/_site/projects/$slug': typeof SiteProjectsSlugRoute
   '/admin/_authed/links': typeof AdminAuthedLinksRoute
   '/admin/_authed/profile': typeof AdminAuthedProfileRoute
-  '/admin/_authed/resume': typeof AdminAuthedResumeRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/_site/projects/': typeof SiteProjectsIndexRoute
   '/admin/_authed/': typeof AdminAuthedIndexRoute
@@ -248,10 +264,13 @@ export interface FileRoutesById {
   '/admin/_authed/experience/new': typeof AdminAuthedExperienceNewRoute
   '/admin/_authed/projects/$projectId': typeof AdminAuthedProjectsProjectIdRoute
   '/admin/_authed/projects/new': typeof AdminAuthedProjectsNewRoute
+  '/admin/_authed/resumes/$resumeId': typeof AdminAuthedResumesResumeIdRoute
+  '/admin/_authed/resumes/new': typeof AdminAuthedResumesNewRoute
   '/admin/_authed/skills/$skillId': typeof AdminAuthedSkillsSkillIdRoute
   '/admin/_authed/skills/new': typeof AdminAuthedSkillsNewRoute
   '/admin/_authed/experience/': typeof AdminAuthedExperienceIndexRoute
   '/admin/_authed/projects/': typeof AdminAuthedProjectsIndexRoute
+  '/admin/_authed/resumes/': typeof AdminAuthedResumesIndexRoute
   '/admin/_authed/skills/': typeof AdminAuthedSkillsIndexRoute
 }
 export interface FileRouteTypes {
@@ -269,7 +288,6 @@ export interface FileRouteTypes {
     | '/projects/$slug'
     | '/admin/links'
     | '/admin/profile'
-    | '/admin/resume'
     | '/api/auth/$'
     | '/projects/'
     | '/admin/'
@@ -277,10 +295,13 @@ export interface FileRouteTypes {
     | '/admin/experience/new'
     | '/admin/projects/$projectId'
     | '/admin/projects/new'
+    | '/admin/resumes/$resumeId'
+    | '/admin/resumes/new'
     | '/admin/skills/$skillId'
     | '/admin/skills/new'
     | '/admin/experience/'
     | '/admin/projects/'
+    | '/admin/resumes/'
     | '/admin/skills/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -295,7 +316,6 @@ export interface FileRouteTypes {
     | '/projects/$slug'
     | '/admin/links'
     | '/admin/profile'
-    | '/admin/resume'
     | '/api/auth/$'
     | '/projects'
     | '/admin'
@@ -303,10 +323,13 @@ export interface FileRouteTypes {
     | '/admin/experience/new'
     | '/admin/projects/$projectId'
     | '/admin/projects/new'
+    | '/admin/resumes/$resumeId'
+    | '/admin/resumes/new'
     | '/admin/skills/$skillId'
     | '/admin/skills/new'
     | '/admin/experience'
     | '/admin/projects'
+    | '/admin/resumes'
     | '/admin/skills'
   id:
     | '__root__'
@@ -323,7 +346,6 @@ export interface FileRouteTypes {
     | '/_site/projects/$slug'
     | '/admin/_authed/links'
     | '/admin/_authed/profile'
-    | '/admin/_authed/resume'
     | '/api/auth/$'
     | '/_site/projects/'
     | '/admin/_authed/'
@@ -331,10 +353,13 @@ export interface FileRouteTypes {
     | '/admin/_authed/experience/new'
     | '/admin/_authed/projects/$projectId'
     | '/admin/_authed/projects/new'
+    | '/admin/_authed/resumes/$resumeId'
+    | '/admin/_authed/resumes/new'
     | '/admin/_authed/skills/$skillId'
     | '/admin/_authed/skills/new'
     | '/admin/_authed/experience/'
     | '/admin/_authed/projects/'
+    | '/admin/_authed/resumes/'
     | '/admin/_authed/skills/'
   fileRoutesById: FileRoutesById
 }
@@ -456,13 +481,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAuthedProfileRouteImport
       parentRoute: typeof AdminAuthedRouteRoute
     }
-    '/admin/_authed/resume': {
-      id: '/admin/_authed/resume'
-      path: '/resume'
-      fullPath: '/admin/resume'
-      preLoaderRoute: typeof AdminAuthedResumeRouteImport
-      parentRoute: typeof AdminAuthedRouteRoute
-    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -512,6 +530,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAuthedProjectsNewRouteImport
       parentRoute: typeof AdminAuthedRouteRoute
     }
+    '/admin/_authed/resumes/': {
+      id: '/admin/_authed/resumes/'
+      path: '/resumes'
+      fullPath: '/admin/resumes/'
+      preLoaderRoute: typeof AdminAuthedResumesIndexRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/resumes/$resumeId': {
+      id: '/admin/_authed/resumes/$resumeId'
+      path: '/resumes/$resumeId'
+      fullPath: '/admin/resumes/$resumeId'
+      preLoaderRoute: typeof AdminAuthedResumesResumeIdRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
+    '/admin/_authed/resumes/new': {
+      id: '/admin/_authed/resumes/new'
+      path: '/resumes/new'
+      fullPath: '/admin/resumes/new'
+      preLoaderRoute: typeof AdminAuthedResumesNewRouteImport
+      parentRoute: typeof AdminAuthedRouteRoute
+    }
     '/admin/_authed/skills/': {
       id: '/admin/_authed/skills/'
       path: '/skills'
@@ -559,33 +598,37 @@ const SiteRouteRouteWithChildren = SiteRouteRoute._addFileChildren(
 interface AdminAuthedRouteRouteChildren {
   AdminAuthedLinksRoute: typeof AdminAuthedLinksRoute
   AdminAuthedProfileRoute: typeof AdminAuthedProfileRoute
-  AdminAuthedResumeRoute: typeof AdminAuthedResumeRoute
   AdminAuthedIndexRoute: typeof AdminAuthedIndexRoute
   AdminAuthedExperienceExperienceIdRoute: typeof AdminAuthedExperienceExperienceIdRoute
   AdminAuthedExperienceNewRoute: typeof AdminAuthedExperienceNewRoute
   AdminAuthedProjectsProjectIdRoute: typeof AdminAuthedProjectsProjectIdRoute
   AdminAuthedProjectsNewRoute: typeof AdminAuthedProjectsNewRoute
+  AdminAuthedResumesResumeIdRoute: typeof AdminAuthedResumesResumeIdRoute
+  AdminAuthedResumesNewRoute: typeof AdminAuthedResumesNewRoute
   AdminAuthedSkillsSkillIdRoute: typeof AdminAuthedSkillsSkillIdRoute
   AdminAuthedSkillsNewRoute: typeof AdminAuthedSkillsNewRoute
   AdminAuthedExperienceIndexRoute: typeof AdminAuthedExperienceIndexRoute
   AdminAuthedProjectsIndexRoute: typeof AdminAuthedProjectsIndexRoute
+  AdminAuthedResumesIndexRoute: typeof AdminAuthedResumesIndexRoute
   AdminAuthedSkillsIndexRoute: typeof AdminAuthedSkillsIndexRoute
 }
 
 const AdminAuthedRouteRouteChildren: AdminAuthedRouteRouteChildren = {
   AdminAuthedLinksRoute: AdminAuthedLinksRoute,
   AdminAuthedProfileRoute: AdminAuthedProfileRoute,
-  AdminAuthedResumeRoute: AdminAuthedResumeRoute,
   AdminAuthedIndexRoute: AdminAuthedIndexRoute,
   AdminAuthedExperienceExperienceIdRoute:
     AdminAuthedExperienceExperienceIdRoute,
   AdminAuthedExperienceNewRoute: AdminAuthedExperienceNewRoute,
   AdminAuthedProjectsProjectIdRoute: AdminAuthedProjectsProjectIdRoute,
   AdminAuthedProjectsNewRoute: AdminAuthedProjectsNewRoute,
+  AdminAuthedResumesResumeIdRoute: AdminAuthedResumesResumeIdRoute,
+  AdminAuthedResumesNewRoute: AdminAuthedResumesNewRoute,
   AdminAuthedSkillsSkillIdRoute: AdminAuthedSkillsSkillIdRoute,
   AdminAuthedSkillsNewRoute: AdminAuthedSkillsNewRoute,
   AdminAuthedExperienceIndexRoute: AdminAuthedExperienceIndexRoute,
   AdminAuthedProjectsIndexRoute: AdminAuthedProjectsIndexRoute,
+  AdminAuthedResumesIndexRoute: AdminAuthedResumesIndexRoute,
   AdminAuthedSkillsIndexRoute: AdminAuthedSkillsIndexRoute,
 }
 

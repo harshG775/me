@@ -48,7 +48,7 @@ const navGroups = [
     },
     {
         label: "Pages",
-        items: [{ to: "/admin/resume", label: "Resume", icon: FileTextIcon, exact: false }],
+        items: [{ to: "/admin/resumes", label: "Resumes", icon: FileTextIcon, exact: false }],
     },
     {
         label: "Content",
